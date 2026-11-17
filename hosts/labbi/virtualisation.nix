@@ -6,7 +6,6 @@
 }:
 
 {
-  # Virtualisation
   programs.virt-manager.enable = lib.mkIf config.virtualisation.libvirtd.enable true;
 
   virtualisation = {
@@ -23,7 +22,6 @@
     };
   };
 
-  # Zram
   zramSwap = {
     enable = true;
     algorithm = "zstd";

@@ -1,7 +1,6 @@
 { inputs, pkgs, ... }:
 
 {
-  # Nix
   nix = {
     package = pkgs.nixVersions.latest;
     daemonIOSchedClass = "idle";

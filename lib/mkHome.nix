@@ -11,12 +11,13 @@
     {
       system,
       host,
-      stateVersion ? "22.05",
+      stateVersion,
       extraModules ? [ ],
     }:
     let
       cfg = {
         isWSL = false;
+        disko = false;
       }
       // host;
     in

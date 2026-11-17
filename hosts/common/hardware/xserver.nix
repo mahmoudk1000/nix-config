@@ -1,5 +1,4 @@
 {
-  # X11 Windowing System (bare-metal laptop only, not used on WSL).
   services = {
     libinput = {
       enable = true;

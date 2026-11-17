@@ -13,11 +13,10 @@
       "/home/${host.username}/.ssh/id_ed25519"
     ];
     secrets = {
-      "users/${host.username}".file = ../../../secrets/users/mahmoud.age;
+      "users/${host.username}".file = ../../secrets/users/mahmoud.age;
     };
   };
 
-  # System Users
   users.users = {
     root.hashedPasswordFile = config.age.secrets."users/${host.username}".path;
     ${host.username} = {
@@ -42,7 +41,6 @@
     };
   };
 
-  # Packages installed in system profile.
   environment = {
     pathsToLink = [ "/share/zsh" ];
     shells = [ config.users.users.${host.username}.shell ];

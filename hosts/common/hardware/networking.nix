@@ -6,7 +6,6 @@
 }:
 
 {
-  # Networking
   networking = {
     inherit (host) hostName;
     hosts = {
@@ -29,7 +28,6 @@
     interfaces.enp2s0.useDHCP = true;
   };
 
-  # NextDNS
   services = {
     nextdns = {
       enable = false;
