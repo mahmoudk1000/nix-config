@@ -1,4 +1,7 @@
 {
+  host,
+  ...
+}:{
   imports = [
     ../common/core
     ./wsl.nix
@@ -7,5 +10,5 @@
     ./programs.nix
   ];
 
-  system.stateVersion = "24.11";
+  system.stateVersion = host.stateVersion;
 }

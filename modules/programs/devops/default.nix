@@ -58,7 +58,7 @@ in
         openssl
         opentofu
         stern
-        terraform
+        # terraform
         tfsec
         trivy
       ];

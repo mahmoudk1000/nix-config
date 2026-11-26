@@ -46,13 +46,8 @@
   };
 
   outputs =
-    {
-      self,
-      ...
-    }@inputs:
+    inputs:
     let
-      mylib = import ./lib/default.nix { inherit self inputs overlays; };
-
       overlays = [
         (import ./overlays)
         inputs.nur.overlays.default
@@ -61,13 +56,16 @@
         inputs.sofka.overlays.default
       ];
 
+      lib = import ./lib {
+        inherit inputs overlays;
+      };
+
       hosts = {
         labbi = {
           username = "mahmoud";
           hostName = "labbi";
           theme = "melle";
-          # Disk layout managed by disko, from a named disk profile (disks/).
-          # Keep false until the one-time re-partition is done (see disks/README.md).
+          stateVersion = "22.05";
           disko = true;
           diskProfile = "luks-btrfs-home";
           diskDevice = "/dev/nvme0n1";
@@ -76,56 +74,41 @@
           username = "farouk";
           hostName = "zanpakuto";
           theme = "midnight";
+          stateVersion = "24.11";
           isWSL = true;
         };
       };
     in
     {
       nixosConfigurations = {
-        labbi = mylib.mkHost {
+        labbi = lib.mkHost {
           system = "x86_64-linux";
           host = hosts.labbi;
-          extraModules = [
-            inputs.disko.nixosModules.disko
-          ];
+          extraModules = [ inputs.disko.nixosModules.disko ];
         };
-        zanpakuto = mylib.mkHost {
+        zanpakuto = lib.mkHost {
           system = "x86_64-linux";
           host = hosts.zanpakuto;
-          extraModules = [
-            inputs.nixos-wsl.nixosModules.wsl
-          ];
+          extraModules = [ inputs.nixos-wsl.nixosModules.wsl ];
         };
       };
 
       homeConfigurations = {
-        labbi = mylib.mkHome {
+        labbi = lib.mkHome {
           system = "x86_64-linux";
           host = hosts.labbi;
-          extraModules = [
-            inputs.spicetify-nix.homeManagerModules.default
-          ];
+          extraModules = [ inputs.spicetify-nix.homeManagerModules.default ];
         };
-        zanpakuto = mylib.mkHome {
+        zanpakuto = lib.mkHome {
           system = "x86_64-linux";
-          stateVersion = "24.11";
           host = hosts.zanpakuto;
         };
       };
 
-      # disko CLI, pinned to the same input as the flake:
-      #   sudo nix run .#disko -- --mode disko ./disks/default.nix --arg device /dev/nvme0n1
-      apps = {
-        "x86_64-linux".disko = {
-          type = "app";
-          program = "${inputs.disko.packages.x86_64-linux.default}/bin/disko";
-        };
-      };
-
-      devShells = mylib.forAllSystems (
+      devShells = lib.forAllSystems (
         system:
         let
-          pkgs = mylib.nixpkgsFor.${system};
+          pkgs = lib.nixpkgsFor.${system};
         in
         {
           default = pkgs.mkShell {

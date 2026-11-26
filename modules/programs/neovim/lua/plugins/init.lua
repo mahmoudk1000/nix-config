@@ -1,6 +1,6 @@
 require("plugins.blink-cmp")
 require("plugins.blink-pairs")
-require("plugins.codecompanion")
+-- require("plugins.codecompanion")
 require("plugins.conform")
 require("plugins.fidget")
 require("plugins.gitsigns")

@@ -199,21 +199,21 @@
         }
 
         # Keybinds
-        bindkey '^ '            autosuggest-accept
-        bindkey '^a'            beginning-of-line
-        bindkey '^[[5~'         beginning-of-line
-        bindkey '^e'            end-of-line
-        bindkey '^[[6~'	        end-of-line
-        bindkey '^[[1;5C'       forward-word
-        bindkey '^[[1;5D'       backward-word
-        bindkey '^f'            forward-char
-        bindkey '^b'            backward-char
-        bindkey '^w'            backward-kill-word
-        bindkey '^R'            history-incremental-search-backward
-        bindkey '^r'            fzf-history-widget
-        bindkey -M vicmd 'k'    history-substring-search-up
-        bindkey -M vicmd 'j'    history-substring-search-down
-        bindkey -M viins '^?'   backward-delete-char
+        bindkey -M viins '^ '            autosuggest-accept
+        bindkey -M viins '^a'            beginning-of-line
+        bindkey -M viins '^[[5~'         beginning-of-line
+        bindkey -M viins '^e'            end-of-line
+        bindkey -M viins '^[[6~'         end-of-line
+        bindkey -M viins '^[[1;5C'       forward-word
+        bindkey -M viins '^[[1;5D'       backward-word
+        bindkey -M viins '^f'            forward-char
+        bindkey -M viins '^b'            backward-char
+        bindkey -M viins '^w'            backward-kill-word
+        bindkey -M viins '^u'            backward-kill-line
+        bindkey -M viins '^k'            kill-line
+        bindkey -M viins '^R'            history-incremental-search-backward
+        bindkey -M viins '^r'            fzf-history-widget
+        bindkey -M viins '^?'            backward-delete-char
 
         # Completion
         zstyle ':completion:*' menu select

@@ -1,9 +1,7 @@
 {
-  self,
   inputs,
   nixpkgsFor,
-  mylib,
-  ...
+  lib,
 }:
 
 {
@@ -43,7 +41,7 @@
                   inputs.agenix.homeManagerModules.default
                   { _module.args.theme = import ../modules/themes { inherit (host) theme; }; }
                   { _module.args.font = import ../modules/themes/font.nix { inherit pkgs; }; }
-                  { _module.args.mylib = mylib; }
+                  { _module.args.lib = lib; }
                 ];
               };
             }
@@ -52,7 +50,7 @@
               {
                 config.home-manager.extraSpecialArgs = {
                   host = cfg;
-                  inherit self inputs;
+                  inherit inputs;
                   inherit (config.system) stateVersion;
                 };
               }
@@ -63,7 +61,7 @@
       )
       ++ extraModules;
       specialArgs = {
-        inherit self inputs;
+        inherit inputs;
         host = cfg;
       };
     };

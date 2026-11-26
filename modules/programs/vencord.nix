@@ -1,4 +1,4 @@
-{ theme, mylib, ... }:
+{ theme, ... }:
 
 with theme;
 

@@ -45,7 +45,6 @@ in
         bash-language-server
         checkmake
         codespell
-        copilot-language-server
         deadnix
         docker-compose-language-service
         dockerfile-language-server
@@ -104,7 +103,6 @@ in
       vim-sleuth
       vim-terraform
       vimtex
-      vim-yaml
     ];
   };
 }

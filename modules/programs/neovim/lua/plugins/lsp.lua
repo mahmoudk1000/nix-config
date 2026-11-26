@@ -42,17 +42,6 @@ require("lze").load({
 	},
 
 	{
-		"copilot",
-		lsp = {
-			settings = {
-				telemetry = {
-					telemetryLevel = "off",
-				},
-			},
-		},
-	},
-
-	{
 		"bashls",
 		lsp = {
 			filetypes = { "sh", "bash" },

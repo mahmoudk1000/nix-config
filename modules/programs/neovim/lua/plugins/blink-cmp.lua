@@ -6,14 +6,8 @@ require("lze").load({
 			require("blink.cmp").setup({
 				snippets = { preset = "luasnip" },
 				sources = {
-					default = { "lsp", "path", "snippets", "buffer", "copilot" },
+					default = { "lsp", "path", "snippets", "buffer" },
 					providers = {
-						copilot = {
-							name = "copilot",
-							module = "blink-copilot",
-							score_offset = 100,
-							async = true,
-						},
 						buffer = {
 							opts = {
 								get_bufnrs = function()

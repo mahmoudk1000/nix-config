@@ -1,9 +1,7 @@
 {
-  self,
   inputs,
   nixpkgsFor,
-  mylib,
-  ...
+  lib,
 }:
 
 {
@@ -11,7 +9,6 @@
     {
       system,
       host,
-      stateVersion,
       extraModules ? [ ],
     }:
     let
@@ -22,22 +19,19 @@
       // host;
     in
     inputs.home-manager.lib.homeManagerConfiguration rec {
-      pkgs = nixpkgsFor."${system}";
+      pkgs = nixpkgsFor.${system};
       modules = [
         ../home/${host.hostName}/home.nix
         inputs.agenix.homeManagerModules.default
         { _module.args.theme = import ../modules/themes { inherit (host) theme; }; }
         { _module.args.font = import ../modules/themes/font.nix { inherit pkgs; }; }
-        { _module.args.mylib = mylib; }
+        { _module.args.lib = lib; }
       ]
       ++ extraModules;
       extraSpecialArgs = {
         host = cfg;
-        inherit
-          self
-          inputs
-          stateVersion
-          ;
+        inherit inputs;
+        inherit (cfg) stateVersion;
       };
     };
 }
