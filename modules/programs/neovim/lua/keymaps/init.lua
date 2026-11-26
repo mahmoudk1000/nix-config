@@ -7,10 +7,11 @@ map("n", "<C-k>", "<C-w>k", { desc = "Move up" })
 map("n", "<C-l>", "<C-w>l", { desc = "Move right" })
 
 -- Resize
-map("n", "<C-Up>", ":resize +2<CR>", { desc = "Height +" })
-map("n", "<C-Down>", ":resize -2<CR>", { desc = "Height -" })
-map("n", "<C-Left>", ":vertical resize -2<CR>", { desc = "Width -" })
-map("n", "<C-Right>", ":vertical resize +2<CR>", { desc = "Width +" })
+-- Resize
+map("n", "<C-S-k>", ":resize +2<CR>", { desc = "Height +" })
+map("n", "<C-S-j>", ":resize -2<CR>", { desc = "Height -" })
+map("n", "<C-S-l>", ":vertical resize -2<CR>", { desc = "Width -" })
+map("n", "<C-S-h>", ":vertical resize +2<CR>", { desc = "Width +" })
 
 -- Scrolling
 map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down" })
