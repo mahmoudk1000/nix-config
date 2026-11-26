@@ -20,3 +20,13 @@ vim.api.nvim_create_autocmd("FileType", {
 		end
 	end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "ansible",
+	callback = function(args)
+		local path = vim.api.nvim_buf_get_name(args.buf)
+		if path:match("/%.github/workflows/.*%.ya?ml$") then
+			vim.bo[args.buf].filetype = "yaml"
+		end
+	end,
+})
