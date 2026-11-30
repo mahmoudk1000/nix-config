@@ -23,6 +23,7 @@ require("lze").load({
 				typescriptreact = { "biomejs" },
 				yaml = { "yamllint" },
 				zsh = { "shellcheck" },
+				html = { "htmlhint" },
 			}
 
 			vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
