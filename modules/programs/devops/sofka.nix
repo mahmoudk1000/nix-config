@@ -4,6 +4,7 @@
   programs.sofka = {
     enable = true;
     settings = {
+      remember_sort = false;
       default_resource = "pods";
       default_namespace = "kube-system";
       favorite_namespaces = [ "kube-system" ];
