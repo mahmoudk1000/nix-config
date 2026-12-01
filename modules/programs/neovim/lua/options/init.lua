@@ -84,7 +84,7 @@ vim.o.undofile = true
 
 -- Spelling
 vim.o.spell = true
-vim.o.spelllang = "en_us"
+vim.o.spelllang = "en_us,de"
 vim.o.spelloptions = "camel"
 
 -- Completion

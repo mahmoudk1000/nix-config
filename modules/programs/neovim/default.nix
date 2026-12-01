@@ -44,7 +44,6 @@ in
         ansible-lint
         bash-language-server
         checkmake
-        codespell
         deadnix
         docker-compose-language-service
         dockerfile-language-server
@@ -65,9 +64,10 @@ in
         statix
         terraform-ls
         tflint
+        typos
         vscode-langservers-extracted
-        yamlfix
         yaml-language-server
+        yamlfix
         yamllint
       ]
       ++ (with pkgs.python3Packages; [

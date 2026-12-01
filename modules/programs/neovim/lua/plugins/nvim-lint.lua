@@ -29,7 +29,9 @@ require("lze").load({
 			vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
 				group = vim.api.nvim_create_augroup("lint", { clear = true }),
 				callback = function()
-					require("lint").try_lint()
+					local lint = require("lint")
+					lint.try_lint()
+					lint.try_lint("typos")
 				end,
 			})
 		end,
