@@ -67,7 +67,7 @@
           theme = "melle";
           stateVersion = "22.05";
           disko = true;
-          diskProfile = "luks-btrfs-home";
+          diskProfile = "lvm-xfs-home";
           diskDevice = "/dev/nvme0n1";
         };
         zanpakuto = {
@@ -80,6 +80,15 @@
       };
     in
     {
+      packages = lib.forAllSystems (
+        system:
+        {
+          # the disko CLI, for partitioning the disk at install time
+          # (see disks/README.md)
+          disko = inputs.disko.packages.${system}.disko;
+        }
+      );
+
       nixosConfigurations = {
         labbi = lib.mkHost {
           system = "x86_64-linux";

@@ -93,15 +93,14 @@ nix develop
 
 Disk layouts are **named profiles** (like themes) in [`disks/`](disks/) —
 selected per host with `diskProfile`, and at install time with
-`--arg profile <name>`. There is one profile today, `luks-btrfs-home`:
-LUKS2-encrypted btrfs root (`/`, `/nix`, `/persist`) plus an unencrypted
-ext4 `/home`. The same profile is consumed by the disko CLI at install time
-and by the NixOS module at evaluation time, so it is the single source of
-truth for the layout.
+`--arg profile <name>`. There is one profile today, `lvm-xfs-home`:
+unencrypted LVM with an xfs root and a separate ext4 `/home` LV outside of
+root. The same profile is consumed by the disko CLI at install time and by
+the NixOS module at evaluation time, so it is the single source of truth
+for the layout.
 
-The full documentation — layouts, LUKS + auto-decrypt, secret creation and
-the one-time re-partition workflow — is in
-[`disks/README.md`](disks/README.md).
+The full documentation — layouts, LVM wiring and the one-time
+re-partition workflow — is in [`disks/README.md`](disks/README.md).
 
 ## Themes
 

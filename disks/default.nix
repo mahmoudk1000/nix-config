@@ -4,22 +4,21 @@
 # This file is also the disko CLI entry point:
 #
 #   nix run .#disko -- --mode disko ./disks/default.nix \
-#     --argstr device /dev/nvme0n1 --argstr passwordFile /tmp/luks-passphrase
+#     --argstr device /dev/nvme0n1
 #
-# See README.md in this directory for the layouts, LUKS setup and the
-# install workflow.
+# See README.md in this directory for the layouts and the install workflow.
 {
-  profile ? "luks-btrfs-home",
+  profile ? "lvm-xfs-home",
   device ? throw "Set this to your disk device, e.g. /dev/nvme0n1",
-  passwordFile ? null,
   # the disko CLI injects its own args (pkgs, lib, mode, diskoFile, ...)
   ...
 }:
 
 let
   profiles = {
-    # luks(btrfs)+home: LUKS2 btrfs root (/, /nix, /persist) + plain /home
-    luks-btrfs-home = import ./luks-btrfs-home.nix;
+    # lvm(xfs)+home: unencrypted LVM xfs root + separate ext4 /home LV
+    # outside of root
+    lvm-xfs-home = import ./lvm-xfs-home.nix;
   };
 
   validProfiles = builtins.attrNames profiles;
@@ -34,7 +33,7 @@ in
   # disko CLI shape
   disko = {
     enableConfig = false;
-    devices = selected.devices { inherit device passwordFile; };
+    devices = selected.devices { inherit device; };
   };
 
   # the raw selected profile, for NixOS-side consumers (e.g. host modules)
