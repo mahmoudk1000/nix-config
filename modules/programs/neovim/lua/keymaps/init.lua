@@ -61,3 +61,25 @@ end, { desc = "Toggle spell" })
 map("n", "<leader>tw", function()
 	vim.o.wrap = not vim.o.wrap
 end, { desc = "Toggle wrap" })
+
+-- Search
+map("n", "<leader>sf", function()
+	require("fff").find_files()
+end, { desc = "Search files" })
+map("n", "<leader>/", function()
+	require("fff").live_grep()
+end, { desc = "Search grep" })
+map("n", "<leader>sw", function()
+	require("fff").live_grep({ query = vim.fn.expand("<cword>") })
+end, { desc = "Search word" })
+
+-- Terminal
+map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal" })
+map({ "n", "t" }, "<A-t>", "<cmd>1ToggleTerm direction=horizontal<CR>", { desc = "Toggle terminal" })
+map({ "n", "t" }, "<A-f>", "<cmd>2ToggleTerm direction=float<CR>", { desc = "Toggle floating terminal" })
+
+-- Explorer
+map("n", "-", "<cmd>Oil<CR>", { desc = "Open parent dir" })
+map("n", "<C-n>", function()
+	require("oil").toggle_float()
+end, { desc = "Toggle explorer" })

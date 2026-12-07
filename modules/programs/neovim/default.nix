@@ -52,7 +52,6 @@ in
         gcc
         hadolint
         helm-ls
-        jsonnet-language-server
         markdownlint-cli
         marksman
         nil
@@ -78,15 +77,15 @@ in
       ansible-vim
       arborist-queries
       blink-cmp
-      blink-copilot
       blink-pairs
       bufferline-nvim
-      codecompanion-nvim
       conform-nvim
+      fff-nvim
       fidget-nvim
       friendly-snippets
       gitsigns-nvim
       incline-nvim
+      indent-blankline-nvim
       lualine-nvim
       luasnip
       lze
@@ -96,8 +95,9 @@ in
       nvim-lint
       nvim-lspconfig
       nvim-web-devicons
-      snacks-nvim
+      oil-nvim
       tmux-nvim
+      toggleterm-nvim
       vim-helm
       vim-nix
       vim-sleuth

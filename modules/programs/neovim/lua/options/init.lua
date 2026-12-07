@@ -9,6 +9,7 @@ vim.o.nu = true
 vim.o.relativenumber = true
 vim.o.cursorline = false
 vim.o.signcolumn = "yes"
+vim.o.statuscolumn = "%=%{&nu ? v:relnum && mode() != 'i' ? v:relnum : v:lnum : ''} %s%C"
 vim.o.list = true
 vim.o.listchars = "space:⋅,eol:↴,tab:→ ,nbsp:␣,trail:·"
 vim.o.wrap = true

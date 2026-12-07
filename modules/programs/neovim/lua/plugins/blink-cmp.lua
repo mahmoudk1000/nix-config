@@ -4,114 +4,65 @@ require("lze").load({
 		event = { "InsertEnter", "CmdlineEnter" },
 		after = function()
 			require("blink.cmp").setup({
-				snippets = { preset = "luasnip" },
-				sources = {
-					default = { "lsp", "path", "snippets", "buffer" },
-					providers = {
-						buffer = {
-							opts = {
-								get_bufnrs = function()
-									return vim.tbl_filter(function(bufnr)
-										return vim.bo[bufnr].buftype == ""
-									end, vim.api.nvim_list_bufs())
-								end,
-							},
-						},
-					},
+				fuzzy = { 
+					implementation = "rust"
 				},
-				keymap = {
-					preset = "enter",
-					["<Tab>"] = {
-						function(cmp)
-							if cmp.is_menu_visible() then
-								return require("blink.cmp").select_next()
-							elseif cmp.snippet_active() then
-								return cmp.snippet_forward()
-							end
-						end,
-						"fallback",
-					},
-					["<S-Tab>"] = {
-						function(cmp)
-							if cmp.is_menu_visible() then
-								return require("blink.cmp").select_prev()
-							elseif cmp.snippet_active() then
-								return cmp.snippet_backward()
-							end
-						end,
-						"fallback",
-					},
+				snippets = { 
+					preset = "luasnip"
 				},
 				appearance = {
 					use_nvim_cmp_as_default = true,
-					nerd_font_variant = "mono",
+				},
+				keymap = {
+					preset = "enter",
+					["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
+					["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
 				},
 				completion = {
 					keyword = {
 						range = "prefix",
 					},
 					list = {
-						selection = {
+						selection = { 
 							preselect = false,
-							auto_insert = true,
+							auto_insert = true
 						},
-					},
-					accept = {
-						auto_brackets = {
-							enabled = true,
-							override_brackets_for_filetypes = {
-								tex = { "{", "}" },
-							},
-						},
-					},
-					trigger = {
-						show_on_trigger_character = true,
-						show_on_insert_on_trigger_character = true,
-						show_on_x_blocked_trigger_characters = { "'", '"', "(", "{" },
 					},
 					menu = {
-						auto_show = true,
 						border = "rounded",
+						min_width = 1,
 						draw = {
-							gap = 1,
 							columns = {
-								{ "label", "label_description" },
-								{ "kind_icon", "kind", gap = 1 },
+								{ 'kind_icon', gap = 1 },
+								{ 'label', 'label_description', gap = 1 },
+								{ 'provider' },
+							},
+							components = {
+								label_description = { width = { max = 30 } },
+								label = { width = { max = 30 } },
+								provider = {
+									text = function(ctx)
+										return ctx.item.source_name:sub(1, 3):upper()
+									end,
+								},
 							},
 						},
 					},
 					documentation = {
 						auto_show = true,
 						auto_show_delay_ms = 100,
-						update_delay_ms = 50,
-						window = {
-							max_width = math.min(80, vim.o.columns),
-							border = "rounded",
+						window = { 
+							border = "rounded"
 						},
 					},
 				},
 				cmdline = {
-					completion = {
-						menu = {
-							auto_show = true,
-						},
-						ghost_text = {
-							enabled = false,
-						},
-						list = {
-							selection = {
-								preselect = false,
-								auto_insert = true,
-							},
-						},
-					},
+					enabled = true,
+					completion = { menu = { auto_show = true } },
 				},
 				signature = {
 					enabled = true,
-					window = {
-						border = "rounded",
-						scrollbar = false,
-					},
+					window = { border = "rounded" },
 				},
 			})
 			require("luasnip.loaders.from_vscode").lazy_load()

@@ -30,3 +30,23 @@ vim.api.nvim_create_autocmd("FileType", {
 		end
 	end,
 })
+
+vim.api.nvim_create_autocmd("BufReadPre", {
+	group = vim.api.nvim_create_augroup("NativeBigFile", { clear = true }),
+	callback = function(ev)
+		local max_filesize = 1.5 * 1024 * 1024
+		local ok, stats = pcall(vim.uv.fs_stat, ev.match)
+		if ok and stats and stats.size > max_filesize then
+			vim.b[ev.buf].bigfile = true
+			vim.opt_local.swapfile = false
+			vim.opt_local.foldmethod = "manual"
+			vim.opt_local.undolevels = -1
+			vim.opt_local.syntax = "off"
+			vim.schedule(function()
+				if vim.api.nvim_buf_is_valid(ev.buf) then
+					pcall(vim.treesitter.stop, ev.buf)
+				end
+			end)
+		end
+	end,
+})
