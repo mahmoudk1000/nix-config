@@ -1,24 +1,23 @@
 {
   imports = [
-    ./accounts
-    ./awesome
-    ./devops
-    ./firefox
-    ./ncmpcpp
-    ./neovim
-    ./vscode
     ./2bwm.nix
+    ./accounts
     ./alacritty.nix
     ./atuin.nix
+    ./awesome
     ./bash.nix
     ./bitwarden.nix
     ./bspwm.nix
     ./chromium.nix
+    ./devops
     ./fetch.nix
+    ./firefox
     ./git.nix
     ./gnu.nix
     ./herbstluftwm.nix
     ./mpv.nix
+    ./ncmpcpp
+    ./neovim
     ./newsboat.nix
     ./rofi.nix
     ./spotify.nix
@@ -28,7 +27,8 @@
     ./tmux.nix
     ./urxvt.nix
     ./vencord.nix
-    ./wezterm
+    ./vscode
+    ./wezterm.nix
     ./yt-dlp.nix
     ./zathura.nix
     ./zed-editor.nix

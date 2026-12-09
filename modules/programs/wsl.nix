@@ -1,14 +1,14 @@
 {
   imports = [
     ./devops
-    ./neovim
     ./git.nix
     ./gnu.nix
+    ./neovim
     ./ssh.nix
     ./starship.nix
     ./superfile.nix
     ./tmux.nix
-    ./wezterm
+    ./wezterm.nix
     ./zsh.nix
   ];
 }

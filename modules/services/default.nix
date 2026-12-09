@@ -1,6 +1,5 @@
 {
   imports = [
-    ./polybars
     ./autorandr.nix
     ./battery.nix
     ./betterlockscreen.nix
@@ -13,6 +12,7 @@
     ./nextcloud.nix
     ./obsidian.nix
     ./picom.nix
+    ./polybars
     ./redshift.nix
     ./sxhkd.nix
     ./unclutter.nix

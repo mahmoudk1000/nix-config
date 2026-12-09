@@ -14,7 +14,7 @@ require("lze").load({
 				},
 				float = {
 					padding = 3,
-					max_width = 0.60,
+					max_width = 0.50,
 					max_height = 0.40,
 					border = "rounded",
 					win_options = {
