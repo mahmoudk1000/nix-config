@@ -522,7 +522,7 @@ in
     highlight("InclineNormal", { fg = c.base05, bg = c.base02 })
     highlight("InclineNormalNC", { fg = c.base04, bg = c.base01 })
 
-    -- oil.nvim
+    -- oil
     highlight("OilDir", { fg = c.base0D, bold = true })
     highlight("OilDirIcon", { fg = c.base0D })
     highlight("OilFile", { fg = c.base05 })
@@ -546,24 +546,23 @@ in
     highlight("IblWhitespace", { fg = c.base01 })
     highlight("IblScope", { fg = c.base03 })
 
-    -- fff.nvim
-    highlight("FFFBorder", { link = "FloatBorder" })
-    highlight("FFFTitle", { link = "FloatTitle" })
-    highlight("FFFNormal", { link = "NormalFloat" })
-    highlight("FFFPrompt", { fg = c.base0D, bg = c.base01 })
-    highlight("FFFMatch", { fg = c.base0A, bold = true })
+    -- fff
+    highlight("FFFFileInfoSection", { link = "FloatTitle" })
+    highlight("FFFFileInfoSeparator", { link = "FloatBorder" })
+    highlight("FFFFileInfoLabel", { link = "Comment" })
+    highlight("FFFFileInfoValue", { fg = c.base05 })
+    highlight("FFFFileInfoValueDim", { link = "NonText" })
+    highlight("FFFFileInfoSize", { link = "Number" })
+    highlight("FFFFileInfoType", { link = "Type" })
+    highlight("FFFFileInfoPath", { link = "Directory" })
+    highlight("FFFFileInfoScorePos", { link = "DiagnosticOk" })
+    highlight("FFFFileInfoScoreNeg", { link = "DiagnosticError" })
+    highlight("FFFFileInfoTotalScore", { fg = c.base09, bold = true })
+    highlight("FFFFileInfoMatchType", { fg = c.base0C, bold = true })
     highlight("FFFSelected", { bg = c.base02 })
     highlight("FFFSelectedActive", { fg = c.base06, bg = c.base02, bold = true })
-    highlight("FFFDirectory", { fg = c.base0D })
-    highlight("FFFFile", { fg = c.base05 })
-    highlight("FFFGitAdded", { fg = c.base0B })
-    highlight("FFFGitModified", { fg = c.base09 })
-    highlight("FFFGitDeleted", { fg = c.base08 })
-    highlight("FFFGitStaged", { fg = c.base0C })
-    highlight("FFFGitUntracked", { fg = c.base04 })
-    highlight("FFFGitIgnored", { fg = c.base03 })
 
-    -- Terminal colors
+    -- Terminal
     vim.g.terminal_color_0 = c.base01
     vim.g.terminal_color_1 = c.base08
     vim.g.terminal_color_2 = c.base0B

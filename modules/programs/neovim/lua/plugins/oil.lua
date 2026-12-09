@@ -6,19 +6,33 @@ require("lze").load({
 			require("oil").setup({
 				default_file_explorer = true,
 				skip_confirm_for_simple_edits = true,
-				view_options = { 
-					show_hidden = true
+				view_options = {
+					show_hidden = true,
 				},
 				columns = {
 					"icon",
-					-- "permissions",
-					-- "size",
-					-- "mtime",
 				},
 				float = {
 					padding = 3,
-					max_width = 0.6,
-					max_height = 0.25,
+					max_width = 0.60,
+					max_height = 0.40,
+					border = "rounded",
+					win_options = {
+						winblend = 0,
+						winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder,FloatTitle:FloatTitle",
+					},
+				},
+				confirmation = {
+					border = "rounded",
+					win_options = {
+						winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder,FloatTitle:FloatTitle",
+					},
+				},
+				progress = {
+					border = "rounded",
+					win_options = {
+						winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder,FloatTitle:FloatTitle",
+					},
 				},
 				keymaps = {
 					["q"] = { "actions.close", mode = "n" },
