@@ -1,6 +1,5 @@
 {
   inputs,
-  nixpkgsFor,
   lib,
 }:
 
@@ -8,6 +7,7 @@
   mkHost =
     {
       system,
+      pkgs,
       host,
       extraModules ? [ ],
       includeHomeManager ? true,
@@ -18,51 +18,55 @@
         disko = false;
       }
       // host;
+
+      homeManagerModule = {
+        imports = [ inputs.home-manager.nixosModules.home-manager ];
+
+        home-manager = {
+          useGlobalPkgs = true;
+          useUserPackages = true;
+
+          extraSpecialArgs = {
+            host = cfg;
+            inherit inputs;
+            inherit (host) stateVersion;
+          };
+
+          sharedModules = [
+            inputs.spicetify-nix.homeManagerModules.default
+            inputs.agenix.homeManagerModules.default
+            {
+              _module.args = {
+                x = import ../themes {
+                  inherit (host) theme;
+                  inherit pkgs;
+                };
+              };
+            }
+          ];
+
+          users.${host.username} = import ../home/${host.hostName}/home.nix {
+            inherit inputs pkgs lib;
+            host = cfg;
+            inherit (host) stateVersion;
+          };
+        };
+      };
     in
-    inputs.nixpkgs.lib.nixosSystem rec {
-      inherit system;
-      pkgs = nixpkgsFor.${system};
+    inputs.nixpkgs.lib.nixosSystem {
+      inherit system pkgs;
+
+      specialArgs = {
+        host = cfg;
+        inherit inputs;
+      };
+
       modules = [
         inputs.nur.modules.nixos.default
         inputs.agenix.nixosModules.default
-        { imports = [ ../hosts/${host.hostName}/configuration.nix ]; }
+        ../hosts/${host.hostName}/configuration.nix
       ]
-      ++ (
-        if includeHomeManager then
-          [
-            inputs.home-manager.nixosModules.home-manager
-            {
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                users.${host.username} = import ../home/${host.hostName}/home.nix;
-                sharedModules = [
-                  inputs.spicetify-nix.homeManagerModules.default
-                  inputs.agenix.homeManagerModules.default
-                  { _module.args.theme = import ../modules/themes { inherit (host) theme; }; }
-                  { _module.args.font = import ../modules/themes/font.nix { inherit pkgs; }; }
-                  { _module.args.lib = lib; }
-                ];
-              };
-            }
-            (
-              { config, ... }:
-              {
-                config.home-manager.extraSpecialArgs = {
-                  host = cfg;
-                  inherit inputs;
-                  inherit (config.system) stateVersion;
-                };
-              }
-            )
-          ]
-        else
-          [ ]
-      )
+      ++ lib.optional includeHomeManager homeManagerModule
       ++ extraModules;
-      specialArgs = {
-        inherit inputs;
-        host = cfg;
-      };
     };
 }

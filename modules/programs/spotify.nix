@@ -1,8 +1,8 @@
 {
+  enable,
   inputs,
   pkgs,
-  theme,
-  ...
+  x,
 }:
 
 {
@@ -12,9 +12,9 @@
       spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.system};
     in
     {
-      enable = true;
+      inherit enable;
       windowManagerPatch = true;
-      theme = spicePkgs.themes.text;
+      themes = spicePkgs.themes.text;
       enabledExtensions = with spicePkgs.extensions; [
         shuffle
         history
@@ -30,19 +30,19 @@
       ];
       colorScheme = "custom";
       customColorScheme = {
-        accent = stripHexPrefix theme.base02;
-        accent-active = stripHexPrefix theme.base06;
-        accent-inactive = stripHexPrefix theme.base02;
-        banner = stripHexPrefix theme.base06;
-        border-active = stripHexPrefix theme.base06;
-        border-inactive = stripHexPrefix theme.base02;
-        header = stripHexPrefix theme.base02;
-        highlight = stripHexPrefix theme.base02;
-        main = stripHexPrefix theme.base00;
-        notification = stripHexPrefix theme.base0A;
-        notification-error = stripHexPrefix theme.base03;
-        subtext = stripHexPrefix theme.base0F;
-        text = stripHexPrefix theme.base0F;
+        accent = stripHexPrefix x.base02;
+        accent-active = stripHexPrefix x.base06;
+        accent-inactive = stripHexPrefix x.base02;
+        banner = stripHexPrefix x.base06;
+        border-active = stripHexPrefix x.base06;
+        border-inactive = stripHexPrefix x.base02;
+        header = stripHexPrefix x.base02;
+        highlight = stripHexPrefix x.base02;
+        main = stripHexPrefix x.base00;
+        notification = stripHexPrefix x.base0A;
+        notification-error = stripHexPrefix x.base03;
+        subtext = stripHexPrefix x.base0F;
+        text = stripHexPrefix x.base0F;
       };
     };
 

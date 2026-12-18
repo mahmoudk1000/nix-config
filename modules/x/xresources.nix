@@ -1,27 +1,27 @@
-{ theme, ... }:
+{ x }:
 
 {
   xresources.extraConfig = ''
-    *.background:   ${theme.base00}
-    *.foreground:   ${theme.base05}
-    *.cursorColor:  ${theme.base05}
+    *.background:   ${x.base00}
+    *.foreground:   ${x.base05}
+    *.cursorColor:  ${x.base05}
 
-    *.color0:       ${theme.base00}
-    *.color1:       ${theme.base08}
-    *.color2:       ${theme.base0B}
-    *.color3:       ${theme.base0A}
-    *.color4:       ${theme.base0D}
-    *.color5:       ${theme.base0E}
-    *.color6:       ${theme.base0C}
-    *.color7:       ${theme.base05}
+    *.color0:       ${x.base00}
+    *.color1:       ${x.base08}
+    *.color2:       ${x.base0B}
+    *.color3:       ${x.base0A}
+    *.color4:       ${x.base0D}
+    *.color5:       ${x.base0E}
+    *.color6:       ${x.base0C}
+    *.color7:       ${x.base05}
 
-    *.color8:       ${theme.base03}
-    *.color9:       ${theme.base08}
-    *.color10:      ${theme.base0B}
-    *.color11:      ${theme.base0A}
-    *.color12:      ${theme.base0D}
-    *.color13:      ${theme.base0E}
-    *.color14:      ${theme.base0C}
-    *.color15:      ${theme.base07}
+    *.color8:       ${x.base03}
+    *.color9:       ${x.base08}
+    *.color10:      ${x.base0B}
+    *.color11:      ${x.base0A}
+    *.color12:      ${x.base0D}
+    *.color13:      ${x.base0E}
+    *.color14:      ${x.base0C}
+    *.color15:      ${x.base07}
   '';
 }

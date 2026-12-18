@@ -1,13 +1,12 @@
 {
+  enable,
   pkgs,
-  theme,
-  font,
-  ...
+  x,
 }:
 
 {
   programs.vscode = {
-    enable = false;
+    inherit enable;
     package = pkgs.vscodium-fhs;
     profiles = {
       default = {
@@ -57,8 +56,8 @@
           editor = {
             fontSize = 12;
             fontFamily = [
-              font.name
-              font.nameTerm
+              x.fontName
+              x.fontNameerm
             ];
             fontLigatures = true;
             acceptSuggestionOnEnter = "off";
@@ -96,7 +95,7 @@
 
           workbench = {
             colorTheme = "Mont";
-            iconTheme = "eq-material-theme-icons-light";
+            iconTheme = "eq-material-x.icons-light";
             productIconTheme = "fluent-icons";
             editor = {
               showTabs = true;
@@ -105,7 +104,7 @@
           # Terminal
           terminal = {
             integrated = {
-              fontFamily = font.nameTerm;
+              fontFamily = x.fontNameerm;
               fontSize = 12;
               allowChords = false;
               gpuAcceleration = "on";
@@ -244,18 +243,18 @@
           "Themes"
         ],
         "contributes": {
-          "themes": [
+          "x.": [
           {
             "label": "Mont",
             "uiTheme": "vs-dark",
-            "path": "./themes/mont-color-theme.json"
+            "path": "./x./mont-color-x.json"
           }
           ]
         }
     }
   '';
 
-  home.file.".vscode-oss/extensions/mahmoudk1000.mont/themes/mont-color-theme.json".text =
-    import ./theme.nix
-      { inherit theme; };
+  home.file.".vscode-oss/extensions/mahmoudk1000.mont/x./mont-color-x.json".text = import ./x.nix {
+    inherit x;
+  };
 }

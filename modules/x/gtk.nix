@@ -1,15 +1,12 @@
 {
   config,
   pkgs,
-  theme,
-  font,
-  ...
+  x,
 }:
 
 let
-  phocus = import ./phocus.nix { inherit pkgs theme; };
+  phocus = import ./phocus.nix { inherit pkgs x; };
 in
-
 {
   fonts.fontconfig.enable = true;
 
@@ -17,8 +14,8 @@ in
     enable = true;
 
     font = {
-      inherit (font) name;
-      package = font.pkg;
+      name = x.fontName;
+      package = x.fontPkg;
       size = 10;
     };
 
@@ -39,6 +36,7 @@ in
           "${home}labbi/resources"
           "${home}.config dotfiles"
         ];
+
       extraConfig = {
         gtk-application-prefer-dark-theme = true;
         gtk-decoration-layout = "appmenu:none";

@@ -11,32 +11,20 @@ let
     "aarch64-linux"
   ];
 
-  nixpkgsFor = nixpkgs.lib.genAttrs supportedSystems (
+  forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
+
+  nixpkgsFor = forAllSystems (
     system:
     import nixpkgs {
       inherit system overlays;
     }
   );
 
-  lib = nixpkgsFor.x86_64-linux.lib // {
-    inherit supportedSystems nixpkgsFor;
-    forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
+  lib = nixpkgs.lib // {
+    inherit supportedSystems forAllSystems nixpkgsFor;
   };
-
 in
 lib
 // {
-  inherit
-    (import ./mkHost.nix {
-      inherit inputs nixpkgsFor lib;
-    })
-    mkHost
-    ;
-
-  inherit
-    (import ./mkHome.nix {
-      inherit inputs nixpkgsFor lib;
-    })
-    mkHome
-    ;
+  inherit (import ./mkHost.nix { inherit inputs lib; }) mkHost;
 }

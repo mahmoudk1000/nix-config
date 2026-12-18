@@ -1,9 +1,10 @@
 {
+  pkgs,
   theme ? null,
 }:
 
 let
-  themeGallery = {
+  themes = {
     blaulicht = import ./blaulicht.nix;
     blind = import ./blind.nix;
     bliss = import ./bliss.nix;
@@ -38,11 +39,19 @@ let
     yuro = import ./yuro.nix;
   };
 
-  validThemes = builtins.attrNames themeGallery;
+  validThemes = builtins.attrNames themes;
+
+  selected =
+    if theme == null then
+      throw "Error: No theme specified. Please choose one of the following themes: ${builtins.concatStringsSep ", " validThemes}"
+    else if !(builtins.elem theme validThemes) then
+      throw "Error: Invalid theme '${theme}'. Valid themes are: ${builtins.concatStringsSep ", " validThemes}"
+    else
+      builtins.getAttr theme themes;
 in
-if theme == null then
-  throw "Error: No theme specified. Please choose one of the following themes: ${builtins.concatStringsSep ", " validThemes}"
-else if !builtins.elem theme validThemes then
-  throw "Error: Invalid theme '${theme}'. Valid themes are: ${builtins.concatStringsSep ", " validThemes}"
-else
-  builtins.getAttr theme themeGallery
+selected
+// {
+  fontName = "Iosevka";
+  fontTerm = "IosevkaTerm Nerd Font";
+  fontPkg = pkgs.iosevka;
+}

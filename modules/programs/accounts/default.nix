@@ -1,8 +1,10 @@
+{ enable, lib }:
+
 {
-  imports = [
+  imports = lib.mkIf enable [
     ./accounts.nix
     ./thunderbird.nix
   ];
 
-  services.imapnotify.enable = true;
+  services.imapnotify.enable = lib.mkIf.enable true;
 }

@@ -1,13 +1,12 @@
 {
+  enable,
   pkgs,
-  theme,
-  font,
-  ...
+  x,
 }:
 
 {
   programs.mpv = {
-    enable = true;
+    inherit enable;
     package = pkgs.mpv.override {
       scripts = with pkgs.mpvScripts; [
         cutter
@@ -46,9 +45,9 @@
       alang = "ar,en,de";
 
       osc = "no";
-      osd-font = ''"${font.nameTerm}"'';
+      osd-font = ''"${x.fontName}"'';
       osd-font-size = 24;
-      osd-color = theme.base0F;
+      osd-color = x.base0F;
       osd-border-size = 2;
       osd-bar-h = 2;
       osd-bar-w = 60;

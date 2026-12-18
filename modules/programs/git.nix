@@ -1,7 +1,8 @@
 {
+  enable,
   config,
   pkgs,
-  theme,
+  x,
   lib,
   host,
   ...
@@ -10,7 +11,7 @@
 {
   programs = {
     jujutsu = {
-      enable = true;
+      inherit enable;
       settings = {
         user = {
           inherit (config.programs.git.settings.user) name;
@@ -44,7 +45,7 @@
       };
     };
     git = {
-      enable = true;
+      inherit enable;
       package = pkgs.gitFull;
       lfs.enable = true;
       settings = {
@@ -116,7 +117,7 @@
       ];
     };
     delta = {
-      enable = true;
+      enable = lib.mkIf config.programs.git.enable true;
       enableGitIntegration = true;
       options = {
         features = "decorations labels";
@@ -127,10 +128,10 @@
         decorations = {
           file-decoration-style = "none";
           whitespace-error-style = "22 reverse";
-          minus-style = "${theme.base08}";
-          minus-emph-style = "${theme.base08} bold";
-          plus-style = "${theme.base0B}";
-          plus-emph-style = "${theme.base0B} bold";
+          minus-style = "${x.base08}";
+          minus-emph-style = "${x.base08} bold";
+          plus-style = "${x.base0B}";
+          plus-emph-style = "${x.base0B} bold";
           file-style = "7 italic";
           hunk-header-style = "7";
           hunk-header-decoration-style = "8 ul";
@@ -151,7 +152,6 @@
       with pkgs;
       [
         git-crypt
-        gh
       ]
     );
   };

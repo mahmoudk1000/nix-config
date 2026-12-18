@@ -1,4 +1,4 @@
-{ config, theme, ... }:
+{ config, x }:
 
 {
   services.flameshot = {
@@ -9,7 +9,7 @@
         filenamePattern = "%F_%H-%M";
         savePathFixed = true;
         saveAsFileExtension = ".png";
-        uiColor = theme.base06;
+        uiColor = x.base06;
         showHelp = "false";
         disabledTrayIcon = "true";
       };

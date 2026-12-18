@@ -1,18 +1,22 @@
-{ pkgs, theme, ... }:
+{
+  enable,
+  pkgs,
+  x,
+}:
 
 {
   programs = {
     mbsync = {
-      enable = true;
+      inherit enable;
     };
     msmtp = {
-      enable = false;
+      inherit enable;
     };
     mu = {
-      enable = false;
+      inherit enable;
     };
     neomutt = {
-      enable = false;
+      inherit enable;
       vimKeys = true;
       sort = "date-received";
       checkStatsInterval = 60;
@@ -23,7 +27,7 @@
       };
     };
     thunderbird = {
-      enable = true;
+      inherit enable;
       package = pkgs.thunderbird.override {
         extraPolicies = {
           DisableTelemetry = true;
@@ -35,8 +39,8 @@
           isDefault = true;
           withExternalGnupg = true;
           settings = import ./settings.nix;
-          userChrome = import ./userChrome.nix { inherit theme; };
-          userContent = import ./userContent.nix { inherit theme; };
+          userChrome = import ./userChrome.nix { inherit x; };
+          userContent = import ./userContent.nix { inherit x; };
         };
       };
     };

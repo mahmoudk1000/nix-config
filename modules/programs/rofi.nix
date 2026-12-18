@@ -1,9 +1,8 @@
 {
+  enable,
   config,
-  theme,
+  x,
   lib,
-  font,
-  ...
 }:
 
 let
@@ -17,8 +16,8 @@ in
       enable = lib.mkIf (!config.xsession.windowManager.awesome.enable) true;
     };
     rofi = {
-      enable = true;
-      font = "${font.nameTerm} 9";
+      inherit enable;
+      font = "${x.fontNameerm} 9";
       terminal = "st";
       extraConfig = {
         "location" = 5;
@@ -28,11 +27,11 @@ in
         "drun-display-format" = "{name}";
         "show-icons" = false;
       };
-      theme = {
+      themes = {
         "*" = {
-          bg = mkLiteral theme.base00;
-          fg = mkLiteral theme.base05;
-          al = mkLiteral theme.base01;
+          bg = mkLiteral x.base00;
+          fg = mkLiteral x.base05;
+          al = mkLiteral x.base01;
           background-color = mkLiteral "@bg";
           text-color = mkLiteral "@fg";
         };

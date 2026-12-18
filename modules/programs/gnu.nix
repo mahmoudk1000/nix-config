@@ -1,4 +1,5 @@
 {
+  enable,
   config,
   lib,
   pkgs,
@@ -8,7 +9,7 @@
 {
   programs = {
     eza = {
-      enable = true;
+      inherit enable;
       git = true;
       icons = "auto";
       enableZshIntegration = true;
@@ -19,7 +20,7 @@
       ];
     };
     bat = {
-      enable = true;
+      inherit enable;
       config = {
         pager = "less -FR";
         theme = "base16";
@@ -33,7 +34,7 @@
       ];
     };
     btop = {
-      enable = true;
+      inherit enable;
       settings = {
         color_theme = "Default";
         theme_background = false;
@@ -41,7 +42,7 @@
       };
     };
     zoxide = {
-      enable = true;
+      inherit enable;
       enableZshIntegration = true;
       options = [ "--cmd cd" ];
     };

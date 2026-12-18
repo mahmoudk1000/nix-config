@@ -1,6 +1,8 @@
+{ enable }:
+
 {
   programs.fastfetch = {
-    enable = true;
+    inherit enable;
     settings = {
       logo = {
         source = "NixOS";

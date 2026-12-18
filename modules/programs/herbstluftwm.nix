@@ -1,4 +1,4 @@
-{ theme, ... }:
+{ x }:
 
 {
   xsession = {
@@ -17,10 +17,10 @@
         smart_frame_surroundings = 0;
         always_show_frame = "on";
         frame_padding = 0;
-        frame_border_normal_color = theme.base0A;
-        frame_border_active_color = theme.base02;
-        frame_bg_normal_color = theme.base02;
-        frame_bg_active_color = theme.base0A;
+        frame_border_normal_color = x.base0A;
+        frame_border_active_color = x.base02;
+        frame_bg_normal_color = x.base02;
+        frame_bg_active_color = x.base0A;
         frame_border_width = 0;
         frame_bg_transparent = "on";
         frame_transparent_width = 0;
@@ -133,25 +133,25 @@
         herbstclient keybind Mod4-Shift-5 move 5
         herbstclient keybind Mod4-Shift-6 move 6
 
-        herbstclient attr theme.title_height 0
-        herbstclient attr theme.padding_top 0
-        herbstclient attr theme.urgent.color '${theme.base03}'
+        herbstclient attr x.title_height 0
+        herbstclient attr x.padding_top 0
+        herbstclient attr x.urgent.color '${x.base03}'
 
-        herbstclient attr theme.active.inner_width 4
-        herbstclient attr theme.active.outer_width 6
-        herbstclient attr theme.active.inner_color '${theme.base0A}'
-        herbstclient attr theme.active.outer_color '${theme.base00}'
+        herbstclient attr x.active.inner_width 4
+        herbstclient attr x.active.outer_width 6
+        herbstclient attr x.active.inner_color '${x.base0A}'
+        herbstclient attr x.active.outer_color '${x.base00}'
 
-        herbstclient attr theme.normal.inner_width 4
-        herbstclient attr theme.normal.outer_width 6
-        herbstclient attr theme.normal.inner_color '${theme.base02}'
-        herbstclient attr theme.normal.outer_color '${theme.base00}'
+        herbstclient attr x.normal.inner_width 4
+        herbstclient attr x.normal.outer_width 6
+        herbstclient attr x.normal.inner_color '${x.base02}'
+        herbstclient attr x.normal.outer_color '${x.base00}'
 
-        herbstclient attr theme.floating.padding_top 20
-        herbstclient attr theme.floating.border_width 10
-        herbstclient attr theme.floating.color '${theme.base00}'
+        herbstclient attr x.floating.padding_top 20
+        herbstclient attr x.floating.border_width 10
+        herbstclient attr x.floating.color '${x.base00}'
 
-        herbstclient attr theme.background_color '${theme.base00}'
+        herbstclient attr x.background_color '${x.base00}'
 
         herbstclient detect_monitors
 

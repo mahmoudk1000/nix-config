@@ -1,9 +1,14 @@
-{ pkgs, theme, ... }:
+{
+  enable,
+  pkgs,
+  x,
+}:
 
 {
   programs.zed-editor = {
-    enable = true;
+    inherit enable;
     package = pkgs.zed-editor-fhs;
+
     extraPackages = with pkgs; [
       ansible-lint
       dockerfile-language-server
@@ -23,18 +28,21 @@
       yamlfix
       yamllint
     ];
+
     userSettings = {
       # UI
       autosave = "on_focus_change";
-      ui_font_family = "IosevkaTerm Nerd Font";
-      buffer_font_family = "IosevkaTerm Nerd Font";
+      ui_font_family = x.fontTerm;
+      buffer_font_family = x.fontTerm;
       ui_font_size = 13.0;
       buffer_font_size = 12.0;
       icon_theme = "Material Icon Theme";
+
       theme = {
         mode = "system";
         dark = "default";
       };
+
       project_panel = {
         default_width = 230.0;
         dock = "left";
@@ -47,6 +55,7 @@
         indent_size = 10;
         scrollbar.show = null;
       };
+
       features = {
         edit_prediction_provider = "copilot";
       };
@@ -57,6 +66,7 @@
         toggle_relative_line_numbers = true;
         use_system_clipboard = "always";
       };
+
       auto_indent_on_paste = true;
       auto_signature_help = true;
       cursor_blink = false;
@@ -110,7 +120,7 @@
       };
 
       file_types = {
-        "Dockerfile" = [
+        Dockerfile = [
           "Dockerfile"
           "Dockerfile.*"
         ];
@@ -123,16 +133,18 @@
           formatter = "language_server";
           format_on_save = "on";
         };
+
         Lua = {
           tab_size = 2;
           formatter = "language_server";
           format_on_save = "on";
         };
+
         Nix = {
           language_servers = [ "nil" ];
           formatter = {
             external = {
-              command = "nixpkgs-fmt";
+              command = "nixfmt";
               arguments = [ ];
             };
           };
@@ -150,6 +162,7 @@
         };
       };
     };
+
     userKeymaps = [
       {
         context = "ProjectPanel && not_editing";
@@ -176,6 +189,7 @@
         };
       }
     ];
+
     extensions = [
       "ansible"
       "csharp"
@@ -214,48 +228,52 @@
       "basher"
       "snippets"
     ];
-    themes = with theme; {
+
+    themes = with x; {
       default = {
         "$schema" = "https://zed.dev/schema/themes/v0.2.0.json";
         name = "default";
         author = "Mahmoud";
+
         themes = [
           {
             name = "default";
             appearance = "dark";
+
             style = {
-              background = "${base00}";
-              "editor.background" = "${base00}";
-              "editor.gutter.background" = "${base00}";
-              "editor.active_line.background" = "${base01}";
-              "status_bar.background" = "${base01}";
+              background = base00;
+              "editor.background" = base00;
+              "editor.gutter.background" = base00;
+              "editor.active_line.background" = base01;
+              "status_bar.background" = base01;
 
-              foreground = "${base05}";
-              text = "${base05}";
+              foreground = base05;
+              text = base05;
 
-              "editor.line_number" = "${base03}";
-              "editor.active_line_number" = "${base0D}";
-              "editor.wrap_guide" = "${base02}";
+              "editor.line_number" = base03;
+              "editor.active_line_number" = base0D;
+              "editor.wrap_guide" = base02;
 
-              error = "${base08}";
-              warning = "${base0A}";
-              "warning.background" = "${base01}";
+              error = base08;
+              warning = base0A;
+              "warning.background" = base01;
 
               players = [
                 {
-                  cursor = "${base0D}";
-                  selection = "${base02}";
+                  cursor = base0D;
+                  selection = base02;
                 }
               ];
 
               syntax = {
                 comment = {
-                  color = "${base03}";
+                  color = base03;
                   font_style = "italic";
                   font_weight = null;
                 };
+
                 string = {
-                  color = "${base0B}";
+                  color = base0B;
                   font_style = null;
                   font_weight = null;
                 };

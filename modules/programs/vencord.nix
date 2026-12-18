@@ -1,9 +1,13 @@
-{ theme, ... }:
+{
+  enable,
+  lib,
+  x,
+}:
 
-with theme;
+with x;
 
 {
-  home.file.".config/vesktop/themes/mont.css".text = ''
+  home.file.".config/vesktop/x./mont.css".text = lib.mkIf enable ''
     /**
      * @author refact0r
      * @version 1.6.1
@@ -11,7 +15,7 @@ with theme;
      * @authorId 508863359777505290
     */
 
-    /* IMPORTANT: make sure to enable dark mode in discord settings for the theme to apply properly!! */
+    /* IMPORTANT: make sure to enable dark mode in discord settings for the x.to apply properly!! */
 
     @import url('https://refact0r.github.io/midnight-discord/midnight.css');
 

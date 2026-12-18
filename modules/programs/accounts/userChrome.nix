@@ -1,6 +1,6 @@
-{ theme }:
+{ x }:
 
-with theme;
+with x;
 
 ''
   :root {
@@ -111,7 +111,7 @@ with theme;
   .tab-content {
     background-color: ${base02} !important;
   }
-  .tabmail-tab:not([selected], :-moz-lwtheme),
+  .tabmail-tab:not([selected], :-moz-lwx.,
   .new-messages > .container > .name,
   #threadTree [data-properties~="new"]:not(.selected) .thread-card-container :is(.subject, .date) {
     color: ${base06} !important;
@@ -197,7 +197,7 @@ with theme;
     }
   }
   :root[tabsintitlebar] {
-    &:not([lwtheme]) #navigation-toolbox {
+    &:not([lwx.) #navigation-toolbox {
       &:-moz-window-inactive {
         color: ${base0A} !important;
       }

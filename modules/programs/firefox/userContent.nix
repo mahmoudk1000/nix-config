@@ -1,6 +1,6 @@
-{ theme, font }:
+{ x }:
 
-with theme;
+with x;
 
 ''
   @namespace url("http://www.w3.org/1999/xhtml");
@@ -74,7 +74,7 @@ with theme;
 
   @-moz-document url("about:newtab"), url("about:home") {
     * {
-      font-family: "${font.name}" !important;
+      font-family: "${x.fontName}" !important;
     }
     body {
       background-color: ${base00} !important;

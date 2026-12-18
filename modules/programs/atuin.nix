@@ -1,6 +1,8 @@
+{ enable }:
+
 {
   programs.atuin = {
-    enable = false;
+    inherit enable;
     enableZshIntegration = true;
     flags = [
       "--disable-up-arrow"
@@ -9,7 +11,7 @@
       update_check = false;
       invert = true;
       history_format = "{command}";
-      theme.name = "minimal";
+      x.name = "minimal";
       style = "compact";
       inline_height = 15;
       prefers_reduced_motion = true;

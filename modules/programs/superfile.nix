@@ -1,13 +1,14 @@
 {
+  enable,
   config,
   lib,
-  theme,
+  x,
   ...
 }:
 
 {
   programs.superfile = {
-    enable = true;
+    inherit enable;
     settings = {
       theme = "default";
       editor = "";
@@ -46,54 +47,54 @@
     };
     themes = {
       default = {
-        file_panel_border = theme.base0F;
-        sidebar_border = theme.base0F;
-        footer_border = theme.base0F;
+        file_panel_border = x.base0F;
+        sidebar_border = x.base0F;
+        footer_border = x.base0F;
 
-        file_panel_border_active = theme.base06;
-        sidebar_border_active = theme.base06;
-        footer_border_active = theme.base06;
-        modal_border_active = theme.base06;
+        file_panel_border_active = x.base06;
+        sidebar_border_active = x.base06;
+        footer_border_active = x.base06;
+        modal_border_active = x.base06;
 
-        full_screen_bg = theme.base00;
-        file_panel_bg = theme.base00;
-        sidebar_bg = theme.base02;
-        footer_bg = theme.base00;
-        modal_bg = theme.base02;
+        full_screen_bg = x.base00;
+        file_panel_bg = x.base00;
+        sidebar_bg = x.base02;
+        footer_bg = x.base00;
+        modal_bg = x.base02;
 
-        full_screen_fg = theme.base07;
-        file_panel_fg = theme.base07;
-        sidebar_fg = theme.base09;
-        footer_fg = theme.base07;
-        modal_fg = theme.base07;
+        full_screen_fg = x.base07;
+        file_panel_fg = x.base07;
+        sidebar_fg = x.base09;
+        footer_fg = x.base07;
+        modal_fg = x.base07;
 
-        cursor = theme.base06;
-        correct = theme.base04;
-        error = theme.base03;
-        hint = theme.base08;
-        cancel = theme.base0A;
+        cursor = x.base06;
+        correct = x.base04;
+        error = x.base03;
+        hint = x.base08;
+        cancel = x.base0A;
         gradient_color = [
-          theme.base06
-          theme.base07
+          x.base06
+          x.base07
         ];
 
-        file_panel_top_directory_icon = theme.base06;
-        file_panel_top_path = theme.base07;
-        file_panel_item_selected_fg = theme.base00;
-        file_panel_item_selected_bg = theme.base06;
+        file_panel_top_directory_icon = x.base06;
+        file_panel_top_path = x.base07;
+        file_panel_item_selected_fg = x.base00;
+        file_panel_item_selected_bg = x.base06;
 
-        sidebar_title = theme.base06;
-        sidebar_item_selected_fg = theme.base00;
-        sidebar_item_selected_bg = theme.base06;
-        sidebar_divider = theme.base0F;
+        sidebar_title = x.base06;
+        sidebar_item_selected_fg = x.base00;
+        sidebar_item_selected_bg = x.base06;
+        sidebar_divider = x.base0F;
 
-        modal_cancel_fg = theme.base0A;
-        modal_cancel_bg = theme.base02;
-        modal_confirm_fg = theme.base04;
-        modal_confirm_bg = theme.base02;
+        modal_cancel_fg = x.base0A;
+        modal_cancel_bg = x.base02;
+        modal_confirm_fg = x.base04;
+        modal_confirm_bg = x.base02;
 
-        help_menu_hotkey = theme.base06;
-        help_menu_title = theme.base07;
+        help_menu_hotkey = x.base06;
+        help_menu_title = x.base07;
       };
     };
   };

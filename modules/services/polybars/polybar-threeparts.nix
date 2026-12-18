@@ -1,9 +1,4 @@
-{
-  pkgs,
-  theme,
-  font,
-  ...
-}:
+{ pkgs, x }:
 
 {
   services.polybar = {
@@ -26,11 +21,11 @@
         wm-restack = "bspwm";
         override-redirect = true;
         border-size = 5;
-        border-color = theme.base02;
-        font-0 = "${font.name}:style=Semibold:size=10;3";
+        border-color = x.base02;
+        font-0 = "${x.fontName}:style=Semibold:size=10;3";
         font-1 = "Material Design Icons Desktop:size=10;3";
-        background = theme.base00;
-        foreground = theme.base01;
+        background = x.base00;
+        foreground = x.base01;
         width = "15%";
         offset-x = 10;
         modules-center = "bspwm";
@@ -45,11 +40,11 @@
         wm-restack = "bspwm";
         override-redirect = true;
         border-size = 5;
-        border-color = theme.base02;
-        font-0 = "${font.nameTerm}:style=Semibold:size=10;3";
+        border-color = x.base02;
+        font-0 = "${x.fontNameerm}:style=Semibold:size=10;3";
         font-1 = "Material Design Icons Desktop:size=10;3";
-        background = theme.base00;
-        foreground = theme.base0F;
+        background = x.base00;
+        foreground = x.base0F;
         width = "10%";
         offset-x = 864;
         modules-center = "time";
@@ -64,11 +59,11 @@
         wm-restack = "bspwm";
         override-redirect = true;
         border-size = 5;
-        border-color = theme.base02;
-        font-0 = "${font.name}:style=Semibold:size=10;3";
+        border-color = x.base02;
+        font-0 = "${x.fontName}:style=Semibold:size=10;3";
         font-1 = "Material Design Icons Desktop:size=10;3";
-        background = theme.base00;
-        foreground = theme.base01;
+        background = x.base00;
+        foreground = x.base01;
         width = "15%";
         offset-x = 1622;
         modules-center = "pulseaudio backlight bluetooth battery";
@@ -79,16 +74,16 @@
         enable-scroll = true;
         label-focused = "⭕";
         label-focused-padding = 1;
-        label-focused-foreground = theme.base07;
+        label-focused-foreground = x.base07;
         label-occupied = "⭕";
         label-occupied-padding = 1;
-        label-occupied-foreground = theme.base0A;
+        label-occupied-foreground = x.base0A;
         label-urgent = "⭕";
         label-urgent-padding = 1;
-        label-urgent-foreground = theme.base03;
+        label-urgent-foreground = x.base03;
         label-empty = "⬤";
         label-empty-padding = 1;
-        label-empty-foreground = theme.base0A;
+        label-empty-foreground = x.base0A;
       };
       "module/battery" = {
         type = "internal/battery";
@@ -97,26 +92,26 @@
         adapter = "ADP0";
         poll-interval = 5;
         format-charging = "󰂄 <label-charging>";
-        format-charging-foreground = theme.base06;
+        format-charging-foreground = x.base06;
         format-discharging = "󰁿 <label-discharging>";
-        format-discharging-foreground = theme.base06;
+        format-discharging-foreground = x.base06;
         format-full = "󰁹 <label-full>";
-        format-full-foreground = theme.base07;
+        format-full-foreground = x.base07;
       };
       "module/backlight" = {
         type = "custom/script";
         format = "󰛨 <label>";
-        format-foreground = theme.base03;
+        format-foreground = x.base03;
         exec = ''echo "$(light | cut -d. -f1)"'';
         interval = 0;
       };
       "module/pulseaudio" = {
         type = "internal/pulseaudio";
         format-volume = "󰕾 <label-volume>";
-        format-volume-foreground = theme.base05;
+        format-volume-foreground = x.base05;
         label-volume = "%percentage%";
         label-muted = "Muted";
-        label-muted-foreground = theme.base05;
+        label-muted-foreground = x.base05;
       };
       "module/time" = {
         type = "internal/date";
@@ -124,7 +119,7 @@
         time = "%H:%M";
         date = "%b %d,";
         format = "󱑂 <label>";
-        format-foreground = theme.base04;
+        format-foreground = x.base04;
         label = "%date% %time%";
       };
       "module/bluetooth" = {
@@ -133,7 +128,7 @@
         interval = 1;
         click-left = "~/.bin/rofi-bluetooth";
         format = "<label>";
-        format-foreground = theme.base08;
+        format-foreground = x.base08;
       };
     };
   };

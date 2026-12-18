@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  enable,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   allGrammears = pkgs.vimUtils.buildVimPlugin {
@@ -22,14 +27,14 @@ in
 {
   imports = [ ./theme.nix ];
 
-  xdg.configFile = {
+  xdg.configFile = lib.mkIf enable {
     "nvim/lua".source = ./lua;
     "nvim/queries".source = ./queries;
     "nvim/ftplugin".source = ./ftplugin;
   };
 
   programs.neovim = {
-    enable = true;
+    inherit enable;
     initLua = builtins.readFile ./init.lua;
     package = pkgs.neovim-unwrapped;
     vimAlias = true;

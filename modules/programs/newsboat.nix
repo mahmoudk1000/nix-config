@@ -1,8 +1,8 @@
-{ pkgs, ... }:
+{ enable, pkgs }:
 
 {
   programs.newsboat = {
-    enable = true;
+    inherit enable;
     autoReload = true;
     browser = "${pkgs.firefox}/bin/firefox";
     reloadTime = 180;

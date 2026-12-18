@@ -36,6 +36,8 @@ require("lze").load({
 				},
 				keymaps = {
 					["q"] = { "actions.close", mode = "n" },
+					["<"] = { "actions.parent", mode = "n" },
+					[">"] = { "actions.select", mode = "n" },
 					["<C-h>"] = false,
 					["<C-l>"] = false,
 					["<C-s>"] = false,

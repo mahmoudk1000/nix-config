@@ -1,9 +1,7 @@
 {
   imports = [
     ./autorandr.nix
-    ./battery.nix
     ./betterlockscreen.nix
-    ./conky.nix
     ./dunst.nix
     ./flameshot.nix
     ./keyring.nix

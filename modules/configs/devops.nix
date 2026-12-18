@@ -13,8 +13,6 @@ in
 {
   imports = [
     inputs.sofka.homeManagerModules.default
-    ./k9s.nix
-    ./sofka.nix
   ];
 
   options = {

@@ -1,4 +1,4 @@
-{ pkgs, theme, ... }:
+{ pkgs, x }:
 
 pkgs.stdenvNoCC.mkDerivation {
   name = "phocus";
@@ -13,7 +13,7 @@ pkgs.stdenvNoCC.mkDerivation {
 
   patches = [ ./colors.diff ];
 
-  postPatch = with theme; ''
+  postPatch = with x; ''
     substituteInPlace scss/gtk-3.0/_colors.scss \
       --replace-warn "@bg0@" "${base00}" \
       --replace-warn "@bg1@" "${base02}" \

@@ -1,51 +1,50 @@
 {
-  theme,
+  enable,
+  x,
   pkgs,
   inputs,
-  font,
-  ...
 }:
 
 {
   programs.wezterm = {
-    enable = true;
+    inherit enable;
     package = inputs.wezterm.packages.${pkgs.system}.default;
     enableZshIntegration = true;
     colorSchemes = {
       default = {
-        background = "${theme.base00}";
-        cursor_bg = "${theme.base05}";
-        cursor_border = "${theme.base05}";
-        cursor_fg = "${theme.base00}";
-        foreground = "${theme.base05}";
-        selection_bg = "${theme.base02}";
-        selection_fg = "${theme.base05}";
+        background = "${x.base00}";
+        cursor_bg = "${x.base05}";
+        cursor_border = "${x.base05}";
+        cursor_fg = "${x.base00}";
+        foreground = "${x.base05}";
+        selection_bg = "${x.base02}";
+        selection_fg = "${x.base05}";
         ansi = [
-          "${theme.base00}"
-          "${theme.base08}"
-          "${theme.base0B}"
-          "${theme.base0A}"
-          "${theme.base0D}"
-          "${theme.base0E}"
-          "${theme.base0C}"
-          "${theme.base05}"
+          "${x.base00}"
+          "${x.base08}"
+          "${x.base0B}"
+          "${x.base0A}"
+          "${x.base0D}"
+          "${x.base0E}"
+          "${x.base0C}"
+          "${x.base05}"
         ];
         brights = [
-          "${theme.base03}"
-          "${theme.base08}"
-          "${theme.base0B}"
-          "${theme.base0A}"
-          "${theme.base0D}"
-          "${theme.base0E}"
-          "${theme.base0C}"
-          "${theme.base07}"
+          "${x.base03}"
+          "${x.base08}"
+          "${x.base0B}"
+          "${x.base0A}"
+          "${x.base0D}"
+          "${x.base0E}"
+          "${x.base0C}"
+          "${x.base07}"
         ];
       };
     };
     extraConfig = ''
       local fonts = wezterm.font_with_fallback({
         {
-          family = "${font.nameTerm}",
+          family = "${x.fontNameerm}",
           weight = "Regular",
           harfbuzz_features = { "calt=1", "clig=1", "liga=1" },
         },

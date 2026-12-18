@@ -1,6 +1,8 @@
+{ enable, ... }:
+
 {
   programs.ssh = {
-    enable = true;
+    inherit enable;
     enableDefaultConfig = false;
     includes = [
       "~/.ssh/conf.d/*"

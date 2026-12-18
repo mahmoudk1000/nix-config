@@ -1,7 +1,8 @@
 {
+  enable,
   config,
+  lib,
   pkgs,
-  ...
 }:
 
 let
@@ -15,7 +16,7 @@ let
     });
 in
 {
-  home = {
+  home = lib.mkIf enable {
     packages = [
       thunar-with-plugins
       pkgs.xfconf

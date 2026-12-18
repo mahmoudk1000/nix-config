@@ -1,16 +1,16 @@
 {
+  enable,
   config,
   pkgs,
-  theme,
+  x,
   lib,
-  ...
 }:
 
 let
-  borders = pkgs.writeScriptBin "borders" ''
-    outer="${theme.base00}" # outer
-    innr1="${theme.base02}" # focused
-    innr2="${theme.base0A}" # normal
+  borders = (lib.mkIf enable) pkgs.writeScriptBin "borders" ''
+    outer="${x.base00}" # outer
+    innr1="${x.base02}" # focused
+    innr2="${x.base0A}" # normal
 
     trap 'bspc config border_width 0; kill -9 -$$' INT TERM
 
@@ -39,7 +39,7 @@ let
   '';
 in
 {
-  xsession = {
+  xsession = lib.mkIf enable {
     windowManager = {
       bspwm = {
         alwaysResetDesktops = true;
@@ -111,9 +111,9 @@ in
           pointer_action1 = "move";
           pointer_action2 = "resize_side";
           pointer_action3 = "resize_corner";
-          normal_border_color = theme.base00;
-          active_border_color = theme.base0A;
-          focused_border_color = theme.base02;
+          normal_border_color = x.base00;
+          active_border_color = x.base0A;
+          focused_border_color = x.base02;
         };
         extraConfig = ''
           ${borders}

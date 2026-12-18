@@ -1,17 +1,16 @@
 {
+  enable,
   config,
   pkgs,
   lib,
-  theme,
+  x,
   host,
-  font,
-  ...
 }:
 
 let
-  settings = import ./settings.nix { inherit theme; };
-  userChrome = import ./userChrome.nix { inherit theme font; };
-  userContent = import ./userContent.nix { inherit theme font; };
+  settings = import ./settings.nix { inherit x; };
+  userChrome = import ./userChrome.nix { inherit x; };
+  userContent = import ./userContent.nix { inherit x; };
   customAddons = import ./addons.nix {
     inherit lib;
     inherit (pkgs.nur.repos.rycee.firefox-addons) buildFirefoxXpiAddon;
@@ -19,7 +18,7 @@ let
 in
 {
   programs.firefox = {
-    enable = true;
+    inherit enable;
     languagePacks = [
       "en-US"
       "de"

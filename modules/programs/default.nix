@@ -1,5 +1,19 @@
-{
-  imports = [
+{ host }:
+
+let
+  wsl = [
+    ./sofka.nix
+    ./git.nix
+    ./gnu.nix
+    ./neovim
+    ./ssh.nix
+    ./starship.nix
+    ./superfile.nix
+    ./tmux.nix
+    ./zsh.nix
+  ];
+
+  shared = [
     ./2bwm.nix
     ./accounts
     ./alacritty.nix
@@ -31,7 +45,11 @@
     ./wezterm.nix
     ./yt-dlp.nix
     ./zathura.nix
-    ./zed-editor.nix
+    ./zed.nix
     ./zsh.nix
   ];
+in
+{
+  _module.args.enable = true;
+  imports = if host.isWSL then wsl else shared;
 }

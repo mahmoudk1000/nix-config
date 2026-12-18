@@ -1,4 +1,4 @@
-{ theme, ... }:
+{ x, ... }:
 
 {
   programs.sofka = {
@@ -58,32 +58,32 @@
       skin = {
         background = false;
         colors = {
-          base = "${theme.base00}";
-          text = "${theme.base07}";
-          mantle = "${theme.base01}";
-          crust = "${theme.base01}";
-          surface0 = "${theme.base01}";
-          surface1 = "${theme.base02}";
-          surface2 = "${theme.base03}";
-          overlay0 = "${theme.base02}";
-          overlay1 = "${theme.base04}";
-          subtext0 = "${theme.base05}";
-          subtext1 = "${theme.base04}";
+          base = "${x.base00}";
+          text = "${x.base07}";
+          mantle = "${x.base01}";
+          crust = "${x.base01}";
+          surface0 = "${x.base01}";
+          surface1 = "${x.base02}";
+          surface2 = "${x.base03}";
+          overlay0 = "${x.base02}";
+          overlay1 = "${x.base04}";
+          subtext0 = "${x.base05}";
+          subtext1 = "${x.base04}";
 
-          lavender = "${theme.base0E}";
-          red = "${theme.base08}";
-          maroon = "${theme.base08}";
-          peach = "${theme.base0F}";
-          yellow = "${theme.base0A}";
-          green = "${theme.base0B}";
-          teal = "${theme.base0C}";
-          blue = "${theme.base0D}";
-          sapphire = "${theme.base0D}";
-          sky = "${theme.base08}";
-          mauve = "${theme.base0E}";
-          rosewater = "${theme.base0A}";
-          pink = "${theme.base0F}";
-          flamingo = "${theme.base0F}";
+          lavender = "${x.base0E}";
+          red = "${x.base08}";
+          maroon = "${x.base08}";
+          peach = "${x.base0F}";
+          yellow = "${x.base0A}";
+          green = "${x.base0B}";
+          teal = "${x.base0C}";
+          blue = "${x.base0D}";
+          sapphire = "${x.base0D}";
+          sky = "${x.base08}";
+          mauve = "${x.base0E}";
+          rosewater = "${x.base0A}";
+          pink = "${x.base0F}";
+          flamingo = "${x.base0F}";
         };
       };
       thresholds = {

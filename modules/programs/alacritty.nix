@@ -1,14 +1,13 @@
 {
+  enable,
   config,
   pkgs,
-  theme,
-  font,
-  ...
+  x,
 }:
 
 {
   programs.alacritty = {
-    enable = false;
+    inherit enable;
     settings = {
       env = {
         TERM = "xterm-256color";
@@ -28,19 +27,19 @@
       font = {
         size = 9;
         normal = {
-          family = font.nameTerm;
+          family = x.fontNameerm;
           style = "Regular";
         };
         bold = {
-          family = font.nameTerm;
+          family = x.fontNameerm;
           style = "Bold";
         };
         italic = {
-          family = font.nameTerm;
+          family = x.fontNameerm;
           style = "Italic";
         };
         bold_italic = {
-          family = font.nameTerm;
+          family = x.fontNameerm;
           style = "Bold Italic";
         };
         offset = {
@@ -95,36 +94,36 @@
       };
       colors = {
         primary = {
-          background = "${theme.base00}";
-          foreground = "${theme.base05}";
+          background = "${x.base00}";
+          foreground = "${x.base05}";
         };
         cursor = {
-          text = "${theme.base06}";
-          cursor = "${theme.base02}";
+          text = "${x.base06}";
+          cursor = "${x.base02}";
         };
         selection = {
-          text = "${theme.base07}";
-          background = "${theme.base03}";
+          text = "${x.base07}";
+          background = "${x.base03}";
         };
         normal = {
-          black = "${theme.base02}";
-          red = "${theme.base08}";
-          green = "${theme.base0B}";
-          yellow = "${theme.base0A}";
-          blue = "${theme.base0D}";
-          magenta = "${theme.base0E}";
-          cyan = "${theme.base0C}";
-          white = "${theme.base06}";
+          black = "${x.base02}";
+          red = "${x.base08}";
+          green = "${x.base0B}";
+          yellow = "${x.base0A}";
+          blue = "${x.base0D}";
+          magenta = "${x.base0E}";
+          cyan = "${x.base0C}";
+          white = "${x.base06}";
         };
         bright = {
-          black = "${theme.base03}";
-          red = "${theme.base08}";
-          green = "${theme.base0B}";
-          yellow = "${theme.base0A}";
-          blue = "${theme.base0D}";
-          magenta = "${theme.base0E}";
-          cyan = "${theme.base0C}";
-          white = "${theme.base07}";
+          black = "${x.base03}";
+          red = "${x.base08}";
+          green = "${x.base0B}";
+          yellow = "${x.base0A}";
+          blue = "${x.base0D}";
+          magenta = "${x.base0E}";
+          cyan = "${x.base0C}";
+          white = "${x.base07}";
         };
       };
     };

@@ -7,7 +7,8 @@
 
 {
   imports = [
-    ../../modules/programs/wsl.nix
+    ../../modules/configs
+    ((import ../../modules/programs) { inherit host; })
   ];
 
   home = {
@@ -21,7 +22,6 @@
       jq
       pi-coding-agent
       unzip
-      vim
       wget
       xdg-utils
       xsel

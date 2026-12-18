@@ -1,8 +1,8 @@
-{ theme, ... }:
+{ enable, x, ... }:
 
 {
   programs.starship = {
-    enable = true;
+    inherit enable;
     enableZshIntegration = true;
     settings = {
       scan_timeout = 100;
@@ -11,8 +11,8 @@
         disabled = false;
       };
       character = {
-        success_symbol = "[⦂](bold fg:${theme.base0B}) ";
-        error_symbol = "[⦂\\(](bold fg:${theme.base08}) ";
+        success_symbol = "[⦂](bold fg:${x.base0B}) ";
+        error_symbol = "[⦂\\(](bold fg:${x.base08}) ";
       };
       package = {
         disabled = true;
@@ -23,20 +23,20 @@
         fish_style_pwd_dir_length = 2;
         format = "[ \$path ](\$style)[\$read_only](\$read_only_style)";
         repo_root_format = "[ \$before_root_path](\$style)[\$repo_root](\$repo_root_style)[\$path ](\$style)[\$read_only](\$read_only_style)";
-        style = "fg:${theme.base06}";
-        read_only_style = "fg:${theme.base08}";
-        repo_root_style = "bold fg:${theme.base0D}";
+        style = "fg:${x.base06}";
+        read_only_style = "fg:${x.base08}";
+        repo_root_style = "bold fg:${x.base0D}";
       };
       hostname = {
         disabled = false;
         ssh_only = true;
         trim_at = "-";
-        style = "bold dimmed fg:${theme.base0E}";
+        style = "bold dimmed fg:${x.base0E}";
         format = "[󰇧 $hostname](\$style) in ";
       };
       cmd_duration = {
         disabled = false;
-        style = "bold fg:${theme.base0A}";
+        style = "bold fg:${x.base0A}";
         format = "took [\$duration](\$style) ";
       };
       time = {
@@ -49,16 +49,16 @@
       git_branch = {
         disabled = false;
         symbol = " ";
-        style = "fg:${theme.base01} bg:${theme.base09}";
-        format = "[[ ](fg:${theme.base09})$symbol$branch[ ](fg:${theme.base09})]($style)";
+        style = "fg:${x.base01} bg:${x.base09}";
+        format = "[[ ](fg:${x.base09})$symbol$branch[ ](fg:${x.base09})]($style)";
       };
       git_commit = {
-        style = "fg:${theme.base01} bg:${theme.base0A}";
+        style = "fg:${x.base01} bg:${x.base0A}";
         commit_hash_length = 4;
-        format = "[[ ](fg:${theme.base09})#$hash[ ](fg:${theme.base09})]($style)";
+        format = "[[ ](fg:${x.base09})#$hash[ ](fg:${x.base09})]($style)";
       };
       git_state = {
-        style = "fg:${theme.base01} bg:${theme.base09}";
+        style = "fg:${x.base01} bg:${x.base09}";
         rebase = "REBASING";
         merge = "MERGING";
         revert = "REVERTING";
@@ -66,10 +66,10 @@
         bisect = "BISECTING";
         am = "AM";
         am_or_rebase = "AM/REBASE";
-        format = "\([[ ](fg:${theme.base09})$state($progress_current/$progress_total)[ ](fg:${theme.base09})]($style)\)";
+        format = "\([[ ](fg:${x.base09})$state($progress_current/$progress_total)[ ](fg:${x.base09})]($style)\)";
       };
       git_status = {
-        style = "fg:${theme.base01} bg:${theme.base09}";
+        style = "fg:${x.base01} bg:${x.base09}";
         stashed = " ⚑ \${count} ";
         ahead = " 󰜷 \${count} ";
         behind = " 󰜮 \${count} ";
@@ -80,12 +80,12 @@
         modified = " 󰏫 \${count} ";
         staged = " 󰸞 \${count} ";
         untracked = "  \${count} ";
-        format = "([[ ](fg:${theme.base09})$stashed$staged$modified$renamed$untracked$deleted$conflicted$ahead_behind[ ](fg:${theme.base09})]($style))";
+        format = "([[ ](fg:${x.base09})$stashed$staged$modified$renamed$untracked$deleted$conflicted$ahead_behind[ ](fg:${x.base09})]($style))";
       };
       nix_shell = {
         disabled = false;
-        impure_msg = "[impure ](bold fg:${theme.base08})";
-        pure_msg = "[pure ](bold fg:${theme.base0B})";
+        impure_msg = "[impure ](bold fg:${x.base08})";
+        pure_msg = "[pure ](bold fg:${x.base0B})";
         symbol = "  ";
         heuristic = true;
         format = "via [$symbol$state(\($name\))]($style) ";

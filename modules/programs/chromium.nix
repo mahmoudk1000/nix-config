@@ -1,8 +1,8 @@
-{ pkgs, ... }:
+{ enable, pkgs }:
 
 {
   programs.chromium = {
-    enable = false;
+    inherit enable;
     # package = pkgs.ungoogled-chromium;
     commandLineArgs = [
       "--enable-features=VaapiVideoDecodeLinuxGL,VaapiVideoDecoder,VaapiVideoEncoder"

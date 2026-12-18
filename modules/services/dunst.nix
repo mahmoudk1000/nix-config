@@ -1,11 +1,11 @@
-{ theme, font, ... }:
+{ x }:
 
 {
   services.dunst = {
     enable = false;
     settings = {
       global = {
-        font = "${font.name} 9";
+        font = "${x.fontName} 9";
         markup = "full";
         format = ''<b>%s</b>\n%b'';
         sort = "yes";
@@ -21,8 +21,8 @@
 
         frame_width = 6;
         separator_height = 3;
-        frame_color = theme.base0D;
-        separator_color = theme.base0D;
+        frame_color = x.base0D;
+        separator_color = x.base0D;
 
         alignment = "left";
         word_wrap = "yes";
@@ -37,18 +37,18 @@
         mouse_right_click = "close_all";
       };
       urgency_normal = {
-        background = theme.base00;
-        foreground = theme.base05;
+        background = x.base00;
+        foreground = x.base05;
         timeout = 10;
       };
       urgency_low = {
-        background = theme.base00;
-        foreground = theme.base03;
+        background = x.base00;
+        foreground = x.base03;
         timeout = 5;
       };
       urgency_critical = {
-        background = theme.base00;
-        foreground = theme.base08;
+        background = x.base00;
+        foreground = x.base08;
         timeout = 20;
       };
     };

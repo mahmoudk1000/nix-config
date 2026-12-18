@@ -2,14 +2,11 @@
   config,
   pkgs,
   lib,
-  theme,
-  font,
+  x,
   ...
 }:
 
 let
-  cfg = config.services.conkyWidget;
-
   apiKey = "a89384ad87d37345cca9848d9e0b477f";
   cityId = "361058";
   url = ''"https://api.openweathermap.org/data/2.5/weather?id=${cityId}&appid=${apiKey}&cnt=5&units=metric&lang=en"'';
@@ -34,11 +31,11 @@ let
       
       -- Text settings --
       use_xft = true,
-      font = '${font.name}:size=9',
+      font = '${x.fontName}:size=9',
 
       -- Color Settings --
-      default_color = '${theme.base0D}',
-      color1 = '${theme.base0E}',
+      default_color = '${x.base0D}',
+      color1 = '${x.base0E}',
 
       -- Window Settings --
       background = false,
@@ -61,11 +58,11 @@ let
 
     conky.text = [[
       ''${execi 600 ${klima}/bin/klima}\
-      ''${offset -5}''${voffset 0}''${font ${font.name}:style=Heavy Extended:size=35}''${color}''${time %H.%M} \
-      ''${offset -18}''${voffset -20}''${color}''${font ${font.name}:style=Heavy Extended:size=11}''${execi 1 ${pkgs.mpc-cli}/bin/mpc current | ${pkgs.gnused}/bin/sed -r 's/ - /\n/g' | ${pkgs.coreutils}/bin/head -1}
-      ''${offset 145}''${voffset -3}''${color}''${font ${font.name}:style=Heavy Extended:size=13}''${execi 1 ${pkgs.mpc-cli}/bin/mpc current | ${pkgs.gnused}/bin/sed -r 's/ - /\n/g' | ${pkgs.coreutils}/bin/tail -1}
-      ''${offset 0}''${voffset 5}''${font ${font.name}:style=Heavy Extended:size=13}''${color1}''${execi 600 ${pkgs.coreutils}/bin/cat ~/.cache/weather.json | ${pkgs.jq}/bin/jq '.main.temp'}°C\
-      ''${offset 10}''${voffset 0}''${font ${font.name}:style=Heavy Extended:size=13}''${color}''${execi 600 ${description}/bin/description}
+      ''${offset -5}''${voffset 0}''${font ${"x.fontName:style=Heavy" "Extended:size=35"}''${color}''${time %H.%M} \
+      ''${offset -18}''${voffset -20}''${color}''${font ${"x.fontName:style=Heavy" "Extended:size=11"}''${execi 1 ${pkgs.mpc-cli}/bin/mpc current | ${pkgs.gnused}/bin/sed -r 's/ - /\n/g' | ${pkgs.coreutils}/bin/head -1}
+      ''${offset 145}''${voffset -3}''${color}''${font ${"x.fontName:style=Heavy" "Extended:size=13"}''${execi 1 ${pkgs.mpc-cli}/bin/mpc current | ${pkgs.gnused}/bin/sed -r 's/ - /\n/g' | ${pkgs.coreutils}/bin/tail -1}
+      ''${offset 0}''${voffset 5}''${font ${"x.fontName:style=Heavy" "Extended:size=13"}''${color1}''${execi 600 ${pkgs.coreutils}/bin/cat ~/.cache/weather.json | ${pkgs.jq}/bin/jq '.main.temp'}°C\
+      ''${offset 10}''${voffset 0}''${font ${"x.fontName:style=Heavy" "Extended:size=13"}''${color}''${execi 600 ${description}/bin/description}
     ]]
   '';
 in
@@ -77,7 +74,7 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf config.services.conkyWidget.enable {
     home.packages = with pkgs; [ conky ];
 
     systemd.user.services.conky = {

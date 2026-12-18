@@ -1,6 +1,8 @@
+{ enable }:
+
 {
   programs.yt-dlp = {
-    enable = true;
+    inherit enable;
     settings = {
       embed-thumbnail = true;
       embed-subs = true;

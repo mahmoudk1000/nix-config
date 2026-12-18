@@ -13,7 +13,7 @@ pkgs.writeScriptBin name ''
   option3=
   option4=
 
-  rofi_command="rofi -theme ~/.config/rofi/poww.rasi"
+  rofi_command="rofi -x.~/.config/rofi/poww.rasi"
 
   options="$option0
   $option1

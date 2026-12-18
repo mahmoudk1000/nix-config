@@ -1,8 +1,7 @@
 {
   config,
   lib,
-  theme,
-  ...
+  x,
 }:
 
 let
@@ -26,12 +25,12 @@ in
         sidebar-mode:   false;
         show-icons:    false;
       }
-      @theme "/dev/null"
+      @x."/dev/null"
         * {
-          bg:	    ${theme.base00};
-          lg:	    ${theme.base02};
-          fg:	    ${theme.base0F};
-          se:         ${theme.base06};
+          bg:	    ${x.base00};
+          lg:	    ${x.base02};
+          fg:	    ${x.base0F};
+          se:         ${x.base06};
           background-color:   @bg;
           text-color:         @fg;
         }

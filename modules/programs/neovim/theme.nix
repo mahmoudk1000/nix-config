@@ -1,6 +1,6 @@
-{ theme, ... }:
+{ x, ... }:
 
-with theme;
+with x;
 
 let
   name = "default";

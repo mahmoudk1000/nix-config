@@ -1,4 +1,5 @@
 {
+  enable,
   config,
   pkgs,
   lib,
@@ -9,16 +10,16 @@
   programs = {
     command-not-found.enable = false;
     fzf = {
-      enable = true;
+      inherit enable;
       enableZshIntegration = true;
     };
     direnv = {
-      enable = true;
+      inherit enable;
       nix-direnv.enable = true;
       enableZshIntegration = true;
     };
     dircolors = {
-      enable = true;
+      inherit enable;
       enableZshIntegration = true;
       extraConfig = builtins.readFile "${pkgs.fetchurl {
         url = "https://github.com/arcticicestudio/nord-dircolors/raw/addb3b427e008d23affc721450fde86f27566f1d/src/dir_colors";
@@ -26,7 +27,7 @@
       }}";
     };
     zsh = {
-      enable = true;
+      inherit enable;
       autosuggestion = {
         enable = true;
         highlight = "fg=8,bg=default";

@@ -1,15 +1,16 @@
 {
   config,
   pkgs,
+  lib,
   host,
   stateVersion,
-  lib ? pkgs.lib,
   ...
 }:
 
 {
   imports = [
-    ../../modules/programs
+    ../../config
+    ((import ../../modules/programs) { inherit host; })
     ../../modules/services
     ../../modules/x
   ];
@@ -28,7 +29,6 @@
         evince
         ffmpeg
         foliate
-        freetube
         imagemagick
         inkscape
         jq
@@ -44,11 +44,9 @@
         telegram-desktop
         unzip
         vesktop
-        vim
         wget
         xsel
         xmodmap
-        zoom-us
       ])
       ++ (import ../../modules/scripts { inherit config pkgs lib; });
 

@@ -1,6 +1,6 @@
-{ theme, font }:
+{ x }:
 
-with theme;
+with x;
 
 ''
   :root {
@@ -30,7 +30,7 @@ with theme;
   }
 
   * {
-    font-family: "${font.name}" !important;
+    font-family: "${x.fontName}" !important;
     font-size: 12px !important;
   }
 

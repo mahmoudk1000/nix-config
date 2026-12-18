@@ -1,9 +1,4 @@
-{
-  pkgs,
-  theme,
-  font,
-  ...
-}:
+{ pkgs, x }:
 
 let
   blum-stat = pkgs.writeScriptBin "blum-stat" ''
@@ -36,10 +31,10 @@ in
         fixed-center = false;
         wm-restack = "generic";
         border-size = 2;
-        border-color = theme.base02;
-        font-0 = "${font.nameTerm}:style=Semibold:size=8;3";
-        background = theme.base00;
-        foreground = theme.base0F;
+        border-color = x.base02;
+        font-0 = "${x.fontNameerm}:style=Semibold:size=8;3";
+        background = x.base00;
+        foreground = x.base0F;
       };
       "bar/right" = {
         "inherit" = "section/base";
@@ -58,16 +53,16 @@ in
         enable-scroll = false;
         label-active = "⭘";
         label-active-padding = 1;
-        label-active-foreground = theme.base07;
+        label-active-foreground = x.base07;
         label-occupied = "⭘";
         label-occupied-padding = 1;
-        label-occupied-foreground = theme.base0A;
+        label-occupied-foreground = x.base0A;
         label-urgent = "⭘";
         label-urgent-padding = 1;
-        label-urgent-foreground = theme.base03;
+        label-urgent-foreground = x.base03;
         label-empty = "󰝥";
         label-empty-padding = 1;
-        label-empty-foreground = theme.base0A;
+        label-empty-foreground = x.base0A;
       };
       "module/battery" = {
         type = "internal/battery";
@@ -76,33 +71,33 @@ in
         adapter = "ADP0";
         poll-interval = 5;
         format-charging = "󰚥 <label-charging>";
-        format-charging-foreground = theme.base04;
+        format-charging-foreground = x.base04;
         format-discharging = "󰁹 <label-discharging>";
-        format-discharging-foreground = theme.base06;
+        format-discharging-foreground = x.base06;
         format-full = "  <label-full>";
-        format-full-foreground = theme.base03;
+        format-full-foreground = x.base03;
       };
       "module/backlight" = {
         type = "custom/script";
         exec = "${pkgs.light}/bin/light | ${pkgs.coreutils}/bin/cut -d. -f1";
         format = " <label>%";
-        format-forground = theme.base03;
+        format-foreground = x.base03;
         tail = true;
       };
       "module/pulseaudio" = {
         type = "internal/pulseaudio";
         format-volume = "󱄠 <label-volume>%";
-        format-volume-foreground = theme.base05;
+        format-volume-foreground = x.base05;
         label-volume = "%percentage%";
         label-muted = "󱄡 Mute";
-        label-muted-foreground = theme.base05;
+        label-muted-foreground = x.base05;
       };
       "module/time" = {
         type = "internal/date";
         time = "%H:%M";
         date = "%b %d,";
         format = "<label>";
-        format-foreground = theme.base04;
+        format-foreground = x.base04;
         label = "%date% %time%";
         label-padding-right = 1;
       };
@@ -111,12 +106,12 @@ in
         tail = true;
         exec = "${blum-stat}/bin/blum-stat";
         format = " <label>";
-        format-foreground = theme.base08;
+        format-foreground = x.base08;
       };
       "module/sep" = {
         type = "custom/text";
         content = "|";
-        content-foreground = theme.base0A;
+        content-foreground = x.base0A;
       };
     };
   };

@@ -1,8 +1,8 @@
-{ pkgs, ... }:
+{ enable, pkgs, ... }:
 
 {
   programs.tmux = {
-    enable = true;
+    inherit enable;
     prefix = "C-Space";
     baseIndex = 1;
     escapeTime = 5;

@@ -1,17 +1,22 @@
-{ config, lib, ... }:
+{
+  enable,
+  config,
+  lib,
+  ...
+}:
 
 {
   programs = lib.mkIf (!config.programs.zsh.enable) {
     fzf = {
-      enable = true;
+      inherit enable;
       enableBashIntegration = true;
     };
     direnv = {
-      enable = true;
+      inherit enable;
       enableBashIntegration = true;
     };
     bash = {
-      enable = true;
+      inherit enable;
       enableCompletion = true;
       historyFile = "$HOME/.bash_history";
       historyFileSize = 2000;
