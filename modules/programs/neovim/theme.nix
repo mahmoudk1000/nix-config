@@ -279,7 +279,7 @@ in
     highlight("@number.status", { fg = c.base0C })
     highlight("@operator", { link = "Operator" })
     highlight("@property", { fg = c.base06 })
-    highlight("@punctuation.bracket", { fg = c.base05 })
+    highlight("@punctuation.bracket", { fg = c.base0C })
     highlight("@punctuation.delimiter", { link = "Delimiter" })
     highlight("@punctuation.special", { fg = c.base0F })
     highlight("@reference", { fg = c.base0D })
@@ -513,8 +513,8 @@ in
 
     -- LuaLine
     highlight("LuaLineNormalA", { fg = c.base00, bg = c.base0D, bold = true })
-    highlight("LuaLineNormalB", { fg = c.base05 })
-    highlight("LuaLineNormalC", { fg = c.base05 })
+    highlight("LuaLineNormalB", { fg = c.base05, bg = c.base00 })
+    highlight("LuaLineNormalC", { fg = c.base05, bg = c.base00 })
     highlight("LuaLineInsertA", { fg = c.base00, bg = c.base0B, bold = true })
     highlight("LuaLineReplaceA", { fg = c.base00, bg = c.base08, bold = true })
     highlight("LuaLineVisualA", { fg = c.base00, bg = c.base0E, bold = true })

@@ -11,8 +11,8 @@
   base09 = "#F5D6B1";
   base0A = "#F0E7B1";
   base0B = "#B5E1C5";
-  base0C = "#B5E3E6";
-  base0D = "#B2C1FF";
-  base0E = "#C1C2F7";
+  base0C = "#A8DCE2";
+  base0D = "#A5C4EB";
+  base0E = "#D1B8EA";
   base0F = "#EEBEBE";
 }
