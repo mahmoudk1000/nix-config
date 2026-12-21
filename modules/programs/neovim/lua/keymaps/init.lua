@@ -79,7 +79,11 @@ map({ "n", "t" }, "<A-t>", "<cmd>1ToggleTerm direction=horizontal<CR>", { desc =
 map({ "n", "t" }, "<A-f>", "<cmd>2ToggleTerm direction=float<CR>", { desc = "Toggle floating terminal" })
 
 -- Explorer
-map("n", "-", "<cmd>Oil<CR>", { desc = "Open parent dir" })
+map("n", "-", function()
+	require("mini.files").open(vim.api.nvim_buf_get_name(0), true)
+end, { desc = "Open parent dir" })
 map("n", "<C-n>", function()
-	require("oil").toggle_float()
+	if not require("mini.files").close() then
+		require("mini.files").open(vim.api.nvim_buf_get_name(0), true)
+	end
 end, { desc = "Toggle explorer" })

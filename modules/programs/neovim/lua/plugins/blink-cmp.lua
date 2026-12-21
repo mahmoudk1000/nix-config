@@ -15,7 +15,7 @@ require("lze").load({
 				},
 				keymap = {
 					preset = "enter",
-					["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
+					["<Tab>"] = { "select_and_accept", "snippet_forward", "fallback" },
 					["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
 				},
 				completion = {
@@ -24,8 +24,8 @@ require("lze").load({
 					},
 					list = {
 						selection = { 
-							preselect = false,
-							auto_insert = true
+							preselect = true,
+							auto_insert = false
 						},
 					},
 					menu = {

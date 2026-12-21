@@ -2,9 +2,9 @@
   base00 = "#0B101B";
   base01 = "#131A29";
   base02 = "#1C2638";
-  base03 = "#2C3B57";
-  base04 = "#465880";
-  base05 = "#C6D0F5";
+  base03 = "#384A6B";
+  base04 = "#566B99";
+  base05 = "#B4C0E8";
   base06 = "#DBE2FF";
   base07 = "#F0F4FF";
   base08 = "#F2B0BD";

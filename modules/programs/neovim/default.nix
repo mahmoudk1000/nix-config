@@ -95,12 +95,12 @@ in
       luasnip
       lze
       lzextras
+      mini-files
       nui-nvim
       nvim-highlight-colors
       nvim-lint
       nvim-lspconfig
       nvim-web-devicons
-      oil-nvim
       tmux-nvim
       toggleterm-nvim
       vim-helm
