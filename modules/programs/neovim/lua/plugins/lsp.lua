@@ -225,6 +225,9 @@ require("lze").load({
 		"gopls",
 		lsp = {
 			filetypes = { "go", "gomod", "gowork", "gotmpl" },
+			cmd_env = {
+				GOTELEMETRY = "off",
+			},
 			settings = {
 				analyses = {
 					unusedparams = true,
