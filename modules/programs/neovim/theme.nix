@@ -50,8 +50,8 @@ in
     -- Editor
     highlight("Directory", { fg = c.base0D })
     highlight("EndOfBuffer", { fg = c.base01 })
-    highlight("Normal", { fg = c.base05 })
-    highlight("NormalNC", { fg = c.base04 })
+    highlight("Normal", { fg = c.base06 })
+    highlight("NormalNC", { fg = c.base05 })
     highlight("Title", { fg = c.base0D, bold = true })
 
     -- Cursor
