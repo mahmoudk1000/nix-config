@@ -37,6 +37,7 @@ require("lze").load({
 					markdown = { "markdownlint" },
 					nix = { "nixfmt" },
 					python = { "ruff_format", "ruff_fix" },
+					qml = { "qmlformat" },
 					sh = { "shfmt" },
 					terraform = { "terraform_fmt", "tofu_fmt" },
 					tex = { "latexindent" },

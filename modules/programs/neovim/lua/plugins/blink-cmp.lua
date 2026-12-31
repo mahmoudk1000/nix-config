@@ -4,11 +4,11 @@ require("lze").load({
 		event = { "InsertEnter", "CmdlineEnter" },
 		after = function()
 			require("blink.cmp").setup({
-				fuzzy = { 
-					implementation = "rust"
+				fuzzy = {
+					implementation = "rust",
 				},
-				snippets = { 
-					preset = "luasnip"
+				snippets = {
+					preset = "default",
 				},
 				appearance = {
 					use_nvim_cmp_as_default = true,
@@ -23,9 +23,9 @@ require("lze").load({
 						range = "prefix",
 					},
 					list = {
-						selection = { 
+						selection = {
 							preselect = true,
-							auto_insert = false
+							auto_insert = false,
 						},
 					},
 					menu = {
@@ -33,9 +33,9 @@ require("lze").load({
 						min_width = 1,
 						draw = {
 							columns = {
-								{ 'kind_icon', gap = 1 },
-								{ 'label', 'label_description', gap = 1 },
-								{ 'provider' },
+								{ "kind_icon", gap = 1 },
+								{ "label", "label_description", gap = 1 },
+								{ "provider" },
 							},
 							components = {
 								label_description = { width = { max = 30 } },
@@ -51,8 +51,8 @@ require("lze").load({
 					documentation = {
 						auto_show = true,
 						auto_show_delay_ms = 100,
-						window = { 
-							border = "rounded"
+						window = {
+							border = "rounded",
 						},
 					},
 				},
@@ -65,7 +65,6 @@ require("lze").load({
 					window = { border = "rounded" },
 				},
 			})
-			require("luasnip.loaders.from_vscode").lazy_load()
 		end,
 	},
 })

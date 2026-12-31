@@ -123,8 +123,15 @@ require("lze").load({
 						url = "",
 					},
 					schemas = {
+						["https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.35.0-standalone-strict/all.json"] = {
+							"/*.k8s.{yaml,yml}",
+							"**/k8s/**/*.{yaml,yml}",
+							"**/kubernetes/**/*.{yaml,yml}",
+							"**/manifests/**/*.{yaml,yml}",
+							"**/templates/**/*.{yaml,yml}",
+							"*{deployment,service,ingress,configmap,secret,statefulset,daemonset,job,cronjob,pvc,pv,rbac,role,rolebinding,serviceaccount,namespace,hpa,pdb,networkpolicy}*.{yaml,yml}",
+						},
 						["https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/crds/application-crd.yaml"] = "application.{yaml,yml}",
-						["https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.35.0-standalone-strict/all.json"] = "",
 						["https://squidfunk.github.io/mkdocs-material/schema.json"] = "mkdocs.yml",
 						["https://json.schemastore.org/github-workflow.json"] = ".github/workflows/*.{yaml,yml}",
 						["https://json.schemastore.org/github-action.json"] = ".github/action.{yaml,yml}",
@@ -271,5 +278,14 @@ require("lze").load({
 		lsp = {
 			filetypes = { "astro" },
 		},
+	},
+
+	{
+		"qmlls",
+		lsp = {
+			cmd = { "qmlls", "-E" },
+			filetypes = { "qml", "qmljs" },
+			root_markers = { ".qmlls.ini", "shell.qml", "qmldir" },
+		}
 	},
 })

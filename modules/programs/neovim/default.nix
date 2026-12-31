@@ -57,6 +57,7 @@ in
         gcc
         hadolint
         helm-ls
+        kdePackages.qtdeclarative
         markdownlint-cli
         marksman
         nil
@@ -70,8 +71,8 @@ in
         tflint
         typos
         vscode-langservers-extracted
-        yaml-language-server
         yamlfix
+        yaml-language-server
         yamllint
       ]
       ++ (with pkgs.python3Packages; [
@@ -79,34 +80,25 @@ in
       ]);
     plugins = with pkgs.vimPlugins; [
       allGrammears
-      ansible-vim
       arborist-queries
       blink-cmp
       blink-pairs
-      bufferline-nvim
       conform-nvim
       fff-nvim
-      fidget-nvim
       friendly-snippets
       gitsigns-nvim
-      incline-nvim
+      guess-indent-nvim
       indent-blankline-nvim
       lualine-nvim
-      luasnip
       lze
       lzextras
       mini-files
-      nui-nvim
-      nvim-highlight-colors
+      mini-hipatterns
+      mini-icons
       nvim-lint
       nvim-lspconfig
-      nvim-web-devicons
       tmux-nvim
       toggleterm-nvim
-      vim-helm
-      vim-nix
-      vim-sleuth
-      vim-terraform
       vimtex
     ];
   };

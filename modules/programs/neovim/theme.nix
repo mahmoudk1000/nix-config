@@ -73,7 +73,7 @@ in
     highlight("StatusLine", { fg = c.base05, bg = c.base01 })
     highlight("StatusLineNC", { fg = c.base04, bg = c.base01 })
     highlight("VertSplit", { fg = c.base02 })
-    highlight("WinBar", { fg = c.base05 })
+    highlight("WinBar", { bg = c.base0D })
     highlight("WinBarNC", { fg = c.base04, bg = c.base01 })
     highlight("WinSeparator", { fg = c.base02 })
 
@@ -165,8 +165,8 @@ in
     highlight("Float", { link = "Number" })
     highlight("Function", { fg = c.base07, bold = true })
     highlight("Identifier", { fg = c.base05 })
-    highlight("Include", { fg = c.base06 })
-    highlight("Keyword", { fg = c.base05, italic = true })
+    highlight("Include", { fg = c.base06, bold = true })
+    highlight("Keyword", { fg = c.base0D, italic = true })
     highlight("Label", { fg = c.base0C })
     highlight("Macro", { fg = c.base0C })
     highlight("Number", { fg = c.base09 })
@@ -184,7 +184,7 @@ in
     highlight("Tag", { fg = c.base08 })
     highlight("Todo", { fg = c.base00, bg = c.base0A, bold = true })
     highlight("Typedef", { fg = c.base05, bold = true })
-    highlight("Type", { fg = c.base05 })
+    highlight("Type", { fg = c.base04 })
 
     -- Help Pages
     highlight("helpHeader", { fg = c.base0E })
@@ -265,10 +265,10 @@ in
     highlight("@markup.underline", { underline = true })
     highlight("@method.call", { fg = c.base0D })
     highlight("@function.method.call", { fg = c.base0D })
-    highlight("@method", { fg = c.base0D })
+    highlight("@method", { fg = c.base06, bold = true })
     highlight("@module.builtin", { fg = c.base07, bold = true })
     highlight("@module", { fg = c.base06 })
-    highlight("@namespace", { fg = c.base07 })
+    highlight("@namespace", { fg = c.base05 })
     highlight("@number.date.effective", { fg = c.base0D })
     highlight("@number.date", { fg = c.base0C })
     highlight("@number.float", { link = "Float" })
@@ -519,10 +519,6 @@ in
     highlight("LuaLineReplaceA", { fg = c.base00, bg = c.base08, bold = true })
     highlight("LuaLineVisualA", { fg = c.base00, bg = c.base0E, bold = true })
 
-    -- Incline
-    highlight("InclineNormal", { fg = c.base05, bg = c.base02 })
-    highlight("InclineNormalNC", { fg = c.base04, bg = c.base01 })
-
     -- indent-blankline
     highlight("IblIndent", { fg = c.base01 })
     highlight("IblWhitespace", { fg = c.base01 })
@@ -543,6 +539,12 @@ in
     highlight("FFFFileInfoMatchType", { fg = c.base0C, bold = true })
     highlight("FFFSelected", { bg = c.base02 })
     highlight("FFFSelectedActive", { fg = c.base06, bg = c.base02, bold = true })
+
+    -- mini.mini-hipatterns
+    highlight("MiniHipatternsFixme", { fg = c.base00, bg = c.base08, bold = true })
+    highlight("MiniHipatternsHack", { fg = c.base00, bg = c.base09, bold = true })
+    highlight("MiniHipatternsNote", { fg = c.base00, bg = c.base0C, bold = true })
+    highlight("MiniHipatternsTodo", { fg = c.base00, bg = c.base0A, bold = true })
 
     -- Terminal
     vim.g.terminal_color_0 = c.base01
