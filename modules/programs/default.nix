@@ -2,10 +2,11 @@
 
 let
   wsl = [
-    ./sofka.nix
     ./git.nix
     ./gnu.nix
     ./neovim
+    ./nix.nix
+    ./sofka.nix
     ./ssh.nix
     ./starship.nix
     ./superfile.nix
@@ -33,6 +34,7 @@ let
     ./ncmpcpp
     ./neovim
     ./newsboat.nix
+    ./nix.nix
     ./rofi.nix
     ./spotify.nix
     ./ssh.nix

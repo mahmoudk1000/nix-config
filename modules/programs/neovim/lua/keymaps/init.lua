@@ -75,8 +75,8 @@ end, { desc = "Search word" })
 
 -- Terminal
 map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal" })
-map({ "n", "t" }, "<A-t>", "<cmd>1ToggleTerm direction=horizontal<CR>", { desc = "Toggle terminal" })
-map({ "n", "t" }, "<A-f>", "<cmd>2ToggleTerm direction=float<CR>", { desc = "Toggle floating terminal" })
+map({ "n", "t" }, "<A-t>", "<cmd>TermBottom<CR>", { desc = "Toggle terminal" })
+map({ "n", "t" }, "<A-f>", "<cmd>TermFloat<CR>", { desc = "Toggle floating terminal" })
 
 -- Explorer
 map("n", "-", function()

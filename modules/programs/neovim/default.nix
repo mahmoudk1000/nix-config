@@ -15,12 +15,12 @@ let
   };
 
   arborist-queries = pkgs.vimUtils.buildVimPlugin {
-    name = "arborist-queries";
+    name = "queries";
     src = pkgs.fetchFromGitHub {
       owner = "arborist-ts";
       repo = "queries";
-      rev = "fdc5479d5f07c83841323429238d8a6f95bd10d7";
-      hash = "sha256-MG0K8OkCm94ZFRisJer6W3BGLZeRpn+yhZe7Rr3gYbw=";
+      rev = "3b04b0b3ca63b010f0f5f8dd87191f4e498c5267";
+      hash = "sha256-zAUaMUGxOVNxRx2BaBppW9WN8/8HFU/67Ybt+TIQQUc=";
     };
   };
 in
@@ -98,7 +98,6 @@ in
       nvim-lint
       nvim-lspconfig
       tmux-nvim
-      toggleterm-nvim
       vimtex
     ];
   };
